@@ -1,0 +1,87 @@
+name: Build and deploy APT & RPM repositories
+
+on:
+  schedule:
+    # Poll fabioluciano/tessera every 6 hours so new .deb and .rpm releases are indexed automatically.
+    - cron: '0 */6 * * *'
+  repository_dispatch:
+    types: [tessera-release]
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packages-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install repository packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends apt-utils createrepo-c rpm gnupg
+
+      - name: Run self-tests and syntax check
+        run: |
+          python3 scripts/fetch-releases.py --selftest
+          bash -n scripts/build-repo.sh
+
+      - name: Fetch latest .deb and .rpm releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/fetch-releases.py --keep-releases 3 --out-dir incoming
+
+      - name: Import signing GPG key
+        if: secrets.GPG_PRIVATE_KEY != ''
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: |
+          printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --import
+
+      - name: Build static APT and RPM repository tree
+        env:
+          GPG_KEY_ID: ${{ vars.GPG_KEY_ID }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          PACKAGES_CNAME: ${{ vars.PACKAGES_CNAME }}
+          PACKAGES_BASE_URL: ${{ vars.PACKAGES_BASE_URL }}
+        run: |
+          ARGS=(--in incoming --out dist --base-url "${PACKAGES_BASE_URL:-https://pkg.tesseratilling.app}")
+          if [[ -n "${PACKAGES_CNAME:-}" ]]; then
+            ARGS+=(--cname "$PACKAGES_CNAME")
+          fi
+          bash scripts/build-repo.sh "${ARGS[@]}"
+
+      - name: Configure Pages
+        if: vars.PACKAGES_PUBLISH_AUTHORIZED == 'true'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+
+      - name: Upload Pages artifact
+        if: vars.PACKAGES_PUBLISH_AUTHORIZED == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: dist
+
+  deploy:
+    if: vars.PACKAGES_PUBLISH_AUTHORIZED == 'true'
+    needs: [build]
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

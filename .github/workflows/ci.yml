@@ -1,0 +1,24 @@
+name: Validate packages scripts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run fetch-releases self-tests
+        run: python3 scripts/fetch-releases.py --selftest
+
+      - name: Check build-repo.sh syntax
+        run: bash -n scripts/build-repo.sh
