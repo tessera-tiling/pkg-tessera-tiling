@@ -1,8 +1,8 @@
 # Tessera Linux Package Repository (`APT` & `RPM`)
 
-Static GPG-signed APT (`.deb`) and RPM (`.rpm`) repositories hosted on GitHub Pages, synchronized automatically from published releases of [`fabioluciano/tessera`](https://github.com/fabioluciano/tessera).
+Static GPG-signed APT (`.deb`) and RPM (`.rpm`) repositories hosted on GitHub Pages, synchronized automatically from published releases of [`tessera-tiling/tessera-tilling`](https://github.com/tessera-tiling/tessera-tilling).
 
-> **Note:** No packages are published until the first release of `fabioluciano/tessera` is published and GitHub Pages publishing is authorized.
+> **Note:** No packages are published until the first release of `tessera-tiling/tessera-tilling` is published and GitHub Pages publishing is authorized.
 
 ## End-user usage
 
@@ -27,7 +27,7 @@ sudo dnf install tessera tessera-ui-gtk   # or tessera-ui-qt on KDE Plasma
 
 ## How automatic updates work
 
-- **[`.github/workflows/build-and-deploy.yml`](.github/workflows/build-and-deploy.yml)** is triggered by `fabioluciano/tessera` via `repository_dispatch` (`tessera-release`), on `push` to `main`, or manually via `workflow_dispatch`.
+- **[`.github/workflows/build-and-deploy.yml`](.github/workflows/build-and-deploy.yml)** is triggered by `tessera-tiling/tessera-tilling` via `repository_dispatch` (`tessera-release`), on `push` to `main`, or manually via `workflow_dispatch`.
 - [`scripts/fetch-releases.py`](scripts/fetch-releases.py) downloads `.deb` and `.rpm` assets from the latest 3 published releases and verifies them against `SHA256SUMS`.
 - [`scripts/build-repo.sh`](scripts/build-repo.sh) signs `.rpm` packages, generates `apt/` (`apt-ftparchive`) and `rpm/` (`createrepo_c`) metadata, signs `InRelease`/`Release.gpg` and `repomd.xml.asc`, and deploys to GitHub Pages.
 

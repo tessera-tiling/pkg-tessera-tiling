@@ -160,7 +160,7 @@ else:
     indexed_html = (
         '<div class="card-note">'
         'No <code>.deb</code> or <code>.rpm</code> release artifacts are indexed yet. '
-        'Once the first release of <a href="https://github.com/fabioluciano/tessera">fabioluciano/tessera</a> '
+        'Once the first release of <a href="https://github.com/tessera-tiling/tessera-tilling">tessera-tiling/tessera-tilling</a> '
         'is published, this table populates automatically.'
         '</div>'
     )

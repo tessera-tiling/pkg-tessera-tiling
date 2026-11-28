@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetches .deb and .rpm assets from the latest published releases of fabioluciano/tessera."""
+"""Fetches .deb and .rpm assets from the latest published releases of tessera-tiling/tessera-tilling."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-DEFAULT_REPO = "fabioluciano/tessera"
+DEFAULT_REPO = "tessera-tiling/tessera-tilling"
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
