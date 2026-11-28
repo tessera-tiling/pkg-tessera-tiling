@@ -1,10 +1,10 @@
-# Tessera Linux Package Repository (`APT` & `RPM`)
+# Tessera Package Portal & Repositories (`pkg.tesseratiling.app`)
 
-Static GPG-signed APT (`.deb`) and RPM (`.rpm`) repositories hosted on GitHub Pages, synchronized automatically from published releases of [`tessera-tiling/tessera-tiling`](https://github.com/tessera-tiling/tessera-tiling).
+Download portal and GPG-signed static **APT** (`.deb`) and **RPM** (`.rpm`) repositories for [**Tessera**](https://tesseratiling.app/), synchronized automatically from published releases of [`tessera-tiling/tessera-tiling`](https://github.com/tessera-tiling/tessera-tiling).
 
-> **Note:** No packages are indexed until the first release of `tessera-tiling/tessera-tiling` is published.
+> **Pre-release status:** The portal at [`https://pkg.tesseratiling.app`](https://pkg.tesseratiling.app) is live, and the APT/RPM repository metadata is published on every run. Package artifacts (`.deb` / `.rpm`) will appear automatically as soon as the first public release tag of `tessera-tiling/tessera-tiling` is published.
 
-## End-user usage
+## End-user installation
 
 ### Debian / Ubuntu (`apt`)
 
@@ -14,29 +14,52 @@ curl -fsSL https://pkg.tesseratiling.app/tessera.gpg \
 echo "deb [signed-by=/usr/share/keyrings/tessera.gpg] https://pkg.tesseratiling.app/apt stable main" \
   | sudo tee /etc/apt/sources.list.d/tessera.list
 sudo apt update
-sudo apt install tessera tessera-ui-gtk   # or tessera-ui-qt on KDE Plasma
+sudo apt install tessera tessera-ui-gtk
 ```
+
+Replace `tessera-ui-gtk` with `tessera-ui-adwaita` (GNOME) or `tessera-ui-qt` (KDE Plasma) if needed.
 
 ### Fedora (`dnf`)
 
 ```sh
 sudo curl -fsSL https://pkg.tesseratiling.app/tessera.repo \
   -o /etc/yum.repos.d/tessera.repo
-sudo dnf install tessera tessera-ui-gtk   # or tessera-ui-qt on KDE Plasma
+sudo dnf install tessera tessera-ui-gtk
 ```
 
-## How automatic updates work
+Replace `tessera-ui-gtk` with `tessera-ui-adwaita` (GNOME) or `tessera-ui-qt` (KDE Plasma) if needed.
 
-- **[`.github/workflows/build-and-deploy.yml`](.github/workflows/build-and-deploy.yml)** is triggered by `tessera-tiling/tessera-tiling` via `repository_dispatch` (`tessera-release`), on `push` to `main`, or manually via `workflow_dispatch`.
-- [`scripts/fetch-releases.py`](scripts/fetch-releases.py) downloads `.deb` and `.rpm` assets from the latest 3 published releases and verifies them against `SHA256SUMS`.
-- [`scripts/build-repo.sh`](scripts/build-repo.sh) signs `.rpm` packages, generates `apt/` (`apt-ftparchive`) and `rpm/` (`createrepo_c`) metadata, signs `InRelease`/`Release.gpg` and `repomd.xml.asc`, and deploys to GitHub Pages.
+### Other official distribution channels
 
-## One-time setup
+- **Arch Linux (AUR):** [`tessera-tiling/aur-tessera-tiling`](https://github.com/tessera-tiling/aur-tessera-tiling)
+- **macOS (Homebrew):** [`tessera-tiling/homebrew-tessera-tiling`](https://github.com/tessera-tiling/homebrew-tessera-tiling) (`brew install --cask tessera-tiling/tessera-tiling/tessera`)
+- **Windows / Direct artifacts:** [GitHub Releases](https://github.com/tessera-tiling/tessera-tiling/releases)
 
-1. Generate a dedicated GPG signing key and add **`GPG_PRIVATE_KEY`** (and **`GPG_PASSPHRASE`**, if any) to organization or repository Secrets.
-2. Enable GitHub Pages (Source: **GitHub Actions**) and set organization or repository variables as needed:
-   - `GPG_KEY_ID` (key fingerprint or email)
-   - `PACKAGES_CNAME` (defaults to `pkg.tesseratiling.app`) and `PACKAGES_BASE_URL` (defaults to `https://pkg.tesseratiling.app`)
+## Signing key
+
+APT (`InRelease`, `Release.gpg`) and RPM (`repomd.xml.asc`, `.rpm`) metadata are signed with the dedicated release signing key:
+
+- **Identity:** `Tessera Tiling <hi@tesseratiling.app>` (4096-bit RSA, expires `2036-11-25`)
+- **Fingerprint:** `77803815A01A47E2812A920D9AF97664B04FA2E3`
+- **Public key:** [`tessera.gpg`](https://pkg.tesseratiling.app/tessera.gpg) (binary) · [`tessera.asc`](https://pkg.tesseratiling.app/tessera.asc) (ASCII-armored)
+
+## How publishing works
+
+[`.github/workflows/build-and-deploy.yml`](.github/workflows/build-and-deploy.yml) builds and publishes automatically to GitHub Pages on every `push` to `main`, `repository_dispatch` (`tessera-release`), or manual `workflow_dispatch`:
+
+1. [`scripts/fetch-releases.py`](scripts/fetch-releases.py) downloads `.deb` and `.rpm` assets from the latest 3 published releases of `tessera-tiling/tessera-tiling` and verifies them against `SHA256SUMS`.
+2. [`scripts/build-repo.sh`](scripts/build-repo.sh) signs `.rpm` packages (when present), generates `apt/` (`apt-ftparchive`) and `rpm/` (`createrepo_c`) metadata, signs `InRelease`/`Release.gpg` and `repomd.xml.asc`, exports `tessera.gpg`/`tessera.asc`, writes `tessera.repo` and `CNAME`, and renders `index.html` from `web/index.html`.
+3. `deploy` publishes `dist/` to GitHub Pages (`Source: GitHub Actions`).
+
+### Organization / repository settings
+
+- **Secrets:**
+  - `GPG_PRIVATE_KEY` (required whenever `.deb`/`.rpm` release packages exist)
+  - `GPG_PASSPHRASE` (when the signing key is passphrase-protected)
+- **Variables (optional):**
+  - `GPG_KEY_ID` (defaults to the first secret key in the keyring)
+  - `PACKAGES_CNAME` (defaults to `pkg.tesseratiling.app`)
+  - `PACKAGES_BASE_URL` (defaults to `https://pkg.tesseratiling.app`)
 
 ## Local validation
 
