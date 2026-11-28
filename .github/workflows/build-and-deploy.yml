@@ -63,7 +63,7 @@ jobs:
           PACKAGES_CNAME: ${{ vars.PACKAGES_CNAME }}
           PACKAGES_BASE_URL: ${{ vars.PACKAGES_BASE_URL }}
         run: |
-          ARGS=(--in incoming --out dist --base-url "${PACKAGES_BASE_URL:-https://pkg.tesseratilling.app}")
+          ARGS=(--in incoming --out dist --base-url "${PACKAGES_BASE_URL:-https://pkg.tesseratiling.app}")
           if [[ -n "${PACKAGES_CNAME:-}" ]]; then
             ARGS+=(--cname "$PACKAGES_CNAME")
           fi

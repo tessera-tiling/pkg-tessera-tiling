@@ -3,7 +3,7 @@ set -euo pipefail
 
 IN_DIR="incoming"
 OUT_DIR="dist"
-BASE_URL="https://pkg.tesseratilling.app"
+BASE_URL="https://pkg.tesseratiling.app"
 CNAME_HOST=""
 GPG_KEY_ID="${GPG_KEY_ID:-}"
 GPG_PASSPHRASE="${GPG_PASSPHRASE:-}"
@@ -160,7 +160,7 @@ else:
     indexed_html = (
         '<div class="card-note">'
         'No <code>.deb</code> or <code>.rpm</code> release artifacts are indexed yet. '
-        'Once the first release of <a href="https://github.com/tessera-tiling/tessera-tilling">tessera-tiling/tessera-tilling</a> '
+        'Once the first release of <a href="https://github.com/tessera-tiling/tessera-tiling">tessera-tiling/tessera-tiling</a> '
         'is published, this table populates automatically.'
         '</div>'
     )
