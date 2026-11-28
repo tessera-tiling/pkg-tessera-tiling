@@ -2,7 +2,7 @@
 
 Static GPG-signed APT (`.deb`) and RPM (`.rpm`) repositories hosted on GitHub Pages, synchronized automatically from published releases of [`tessera-tiling/tessera-tiling`](https://github.com/tessera-tiling/tessera-tiling).
 
-> **Note:** No packages are published until the first release of `tessera-tiling/tessera-tiling` is published and GitHub Pages publishing is authorized.
+> **Note:** No packages are indexed until the first release of `tessera-tiling/tessera-tiling` is published.
 
 ## End-user usage
 
@@ -33,11 +33,10 @@ sudo dnf install tessera tessera-ui-gtk   # or tessera-ui-qt on KDE Plasma
 
 ## One-time setup
 
-1. Generate a dedicated GPG signing key and add **`GPG_PRIVATE_KEY`** (and **`GPG_PASSPHRASE`**, if any) to repository Secrets.
-2. Enable GitHub Pages (Source: **GitHub Actions**) and set repository variables:
-   - `PACKAGES_PUBLISH_AUTHORIZED=true`
+1. Generate a dedicated GPG signing key and add **`GPG_PRIVATE_KEY`** (and **`GPG_PASSPHRASE`**, if any) to organization or repository Secrets.
+2. Enable GitHub Pages (Source: **GitHub Actions**) and set organization or repository variables as needed:
    - `GPG_KEY_ID` (key fingerprint or email)
-   - `PACKAGES_CNAME=pkg.tesseratiling.app` (and `PACKAGES_BASE_URL=https://pkg.tesseratiling.app`)
+   - `PACKAGES_CNAME` (defaults to `pkg.tesseratiling.app`) and `PACKAGES_BASE_URL` (defaults to `https://pkg.tesseratiling.app`)
 
 ## Local validation
 
