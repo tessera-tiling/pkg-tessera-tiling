@@ -41,6 +41,16 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/fetch-releases.py --keep-releases 3 --out-dir incoming
 
+      - name: Require signing GPG key when publishing
+        if: vars.PACKAGES_PUBLISH_AUTHORIZED == 'true'
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: |
+          if [[ -z "$GPG_PRIVATE_KEY" ]]; then
+            echo "::error::GPG_PRIVATE_KEY secret is required when PACKAGES_PUBLISH_AUTHORIZED=true"
+            exit 1
+          fi
+
       - name: Import signing GPG key
         if: secrets.GPG_PRIVATE_KEY != ''
         env:

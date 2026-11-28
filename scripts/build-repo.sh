@@ -85,9 +85,23 @@ fi
 for arch in x86_64 aarch64; do
   if compgen -G "$IN_DIR/rpm/${arch}/*.rpm" >/dev/null; then
     cp "$IN_DIR/rpm/${arch}/"*.rpm "$OUT_DIR/rpm/${arch}/"
-    if [[ "$HAS_GPG" -eq 1 ]] && command -v rpmsign >/dev/null 2>&1; then
-      if [[ -n "$GPG_KEY_ID" ]]; then
-        rpmsign --define "_gpg_name $GPG_KEY_ID" --addsign "$OUT_DIR/rpm/${arch}/"*.rpm || true
+    if [[ "$HAS_GPG" -eq 1 ]]; then
+      GPG_SIGN_CMD="%{__gpg} gpg --batch --yes --no-verbose --no-armor --pinentry-mode loopback"
+      if [[ -n "$GPG_PASSPHRASE" ]]; then
+        GPG_SIGN_CMD+=" --passphrase-fd 3"
+      fi
+      GPG_SIGN_CMD+=" -u %{_gpg_name} -sbo %{__signature_filename} %{__plaintext_filename}"
+      RPM_SIGN_NAME="${GPG_KEY_ID:-$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')}"
+      if [[ -n "$GPG_PASSPHRASE" ]]; then
+        rpmsign \
+          --define "_gpg_name ${RPM_SIGN_NAME}" \
+          --define "__gpg_sign_cmd ${GPG_SIGN_CMD}" \
+          --addsign "$OUT_DIR/rpm/${arch}/"*.rpm 3<<<"$GPG_PASSPHRASE"
+      else
+        rpmsign \
+          --define "_gpg_name ${RPM_SIGN_NAME}" \
+          --define "__gpg_sign_cmd ${GPG_SIGN_CMD}" \
+          --addsign "$OUT_DIR/rpm/${arch}/"*.rpm
       fi
     fi
   fi
