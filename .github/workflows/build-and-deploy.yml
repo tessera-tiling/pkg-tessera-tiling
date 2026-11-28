@@ -49,11 +49,12 @@ jobs:
           fi
 
       - name: Import signing GPG key
-        if: secrets.GPG_PRIVATE_KEY != ''
         env:
           GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
         run: |
-          printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --import
+          if [ -n "$GPG_PRIVATE_KEY" ]; then
+            printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --import
+          fi
 
       - name: Build static APT and RPM repository tree
         env:
