@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tessera Packages · APT, RPM, Homebrew &amp; AUR Repositories</title>
+  <meta name="description" content="Official package repositories and distribution channels for Tessera: GPG-signed APT and RPM repositories, Homebrew tap, AUR mirror, and direct release artifacts." />
+  <link rel="icon" type="image/svg+xml" href="./assets/tessera.svg" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --vitral-teal: #0e93a1;
+      --vitral-orange: #e8590c;
+      --vitral-pink: #e0457b;
+      --vitral-green: #1f9d55;
+      --teal-800: #095e67;
+      --teal-700: #0b747f;
+      --teal-300: #79cfd8;
+      --teal-200: #b0e3e8;
+      --gray-0: #fff;
+      --gray-50: #f6f8fb;
+      --gray-100: #eaeff5;
+      --gray-200: #d3dce6;
+      --gray-500: #6b7c8c;
+      --gray-600: #4a5b6b;
+      --gray-900: #17222d;
+      --gray-dk-950: #0e151c;
+      --gray-dk-900: #17212b;
+      --gray-dk-800: #1f2c38;
+      --gray-dk-700: #2e3e4d;
+      --gray-dk-300: #aebccb;
+      --gray-dk-50: #e8eef4;
+      --ok-700: #17603a;
+      --ok-100: #ddf1e5;
+      --ok-300: #9be3b9;
+      --ok-900: #173d29;
+      --mid-700: #6b4a00;
+      --mid-100: #fbebc2;
+      --mid-300: #f4d27a;
+      --mid-900: #43340a;
+
+      --color-bg: var(--gray-50);
+      --color-surface: var(--gray-0);
+      --color-surface-2: var(--gray-100);
+      --color-text: var(--gray-900);
+      --color-text-muted: var(--gray-600);
+      --color-border: var(--gray-200);
+      --color-brand: var(--teal-700);
+      --color-on-brand: var(--gray-0);
+      --color-brand-hover: var(--teal-800);
+      --color-link: var(--color-brand);
+      --color-state-ok: var(--ok-700);
+      --color-state-ok-bg: var(--ok-100);
+      --color-state-mid: var(--mid-700);
+      --color-state-mid-bg: var(--mid-100);
+
+      --font-sans: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", Cantarell, Roboto, "Noto Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+      --radius-s: 6px;
+      --radius-m: 12px;
+      --radius-l: 16px;
+      --shell: 1280px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-bg: var(--gray-dk-950);
+        --color-surface: var(--gray-dk-900);
+        --color-surface-2: var(--gray-dk-800);
+        --color-text: var(--gray-dk-50);
+        --color-text-muted: var(--gray-dk-300);
+        --color-border: var(--gray-dk-700);
+        --color-brand: var(--teal-300);
+        --color-on-brand: var(--gray-900);
+        --color-brand-hover: var(--teal-200);
+        --color-link: var(--color-brand);
+        --color-state-ok: var(--ok-300);
+        --color-state-ok-bg: var(--ok-900);
+        --color-state-mid: var(--mid-300);
+        --color-state-mid-bg: var(--mid-900);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-family: var(--font-sans); background: var(--color-bg); color: var(--color-text); line-height: 1.6; }
+    body { margin: 0; }
+    a { color: var(--color-link); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: .18em; }
+    :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+    .shell { width: min(100% - 2rem, var(--shell)); margin-inline: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .bar {
+      width: min(100% - 2rem, var(--shell));
+      margin-inline: auto;
+      min-height: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-block: .5rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--color-text);
+      min-height: 2.75rem;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 28px; height: 28px; display: block; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      color: var(--color-text-muted);
+      font-weight: 500;
+      min-height: 2.75rem;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav a:hover { color: var(--color-text); }
+
+    .hero {
+      padding-block: clamp(2.5rem, 5vw, 4.5rem) 2rem;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .85rem;
+      font-weight: 600;
+      padding: .25rem .7rem;
+      border-radius: 999px;
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      margin-bottom: 1rem;
+    }
+    .eyebrow.ok { background: var(--color-state-ok-bg); color: var(--color-state-ok); border-color: transparent; }
+    .eyebrow.mid { background: var(--color-state-mid-bg); color: var(--color-state-mid); border-color: transparent; }
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -.025em;
+      margin: 0 0 .85rem;
+      max-width: 18ch;
+    }
+    .lead {
+      font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+      color: var(--color-text-muted);
+      max-width: 62ch;
+      margin: 0 0 1.5rem;
+    }
+    .jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      min-height: 2.75rem;
+      padding: 0 1rem;
+      border-radius: 999px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      color: var(--color-text);
+      font-weight: 600;
+      font-size: .92rem;
+    }
+    .pill:hover { border-color: var(--color-brand); text-decoration: none; }
+    .pill.primary { background: var(--color-brand); color: var(--color-on-brand); border-color: var(--color-brand); }
+    .pill.primary:hover { background: var(--color-brand-hover); border-color: var(--color-brand-hover); }
+
+    section { padding-block: 2rem 2.75rem; }
+    h2 {
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      line-height: 1.2;
+      margin: 0 0 .5rem;
+      letter-spacing: -.015em;
+    }
+    .section-intro { color: var(--color-text-muted); margin: 0 0 1.5rem; max-width: 68ch; }
+
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-top: 4px solid var(--accent, var(--vitral-teal));
+      border-radius: var(--radius-m);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+    .card.t1 { --accent: var(--vitral-teal); }
+    .card.t2 { --accent: var(--vitral-orange); }
+    .card.t3 { --accent: var(--vitral-pink); }
+    .card.t4 { --accent: var(--vitral-green); }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+    .card h3 { margin: 0; font-size: 1.15rem; }
+    .badge {
+      font-size: .78rem;
+      font-weight: 600;
+      padding: .15rem .55rem;
+      border-radius: 999px;
+      background: var(--color-surface-2);
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border);
+    }
+    .card p { margin: 0; color: var(--color-text-muted); font-size: .95rem; }
+    .card-note {
+      font-size: .88rem;
+      padding: .65rem .8rem;
+      border-radius: var(--radius-s);
+      background: var(--color-surface-2);
+      color: var(--color-text-muted);
+    }
+
+    .code-wrap { position: relative; }
+    pre {
+      margin: 0;
+      padding: .9rem 4.5rem .9rem 1rem;
+      border-radius: var(--radius-s);
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      font-family: var(--font-mono);
+      font-size: .84rem;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      position: absolute;
+      top: .45rem;
+      right: .45rem;
+      min-height: 2rem;
+      padding: 0 .65rem;
+      border-radius: var(--radius-s);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font: inherit;
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--color-brand); color: var(--color-brand); }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-m);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+    th, td { padding: .8rem 1rem; text-align: left; border-bottom: 1px solid var(--color-border); }
+    th { background: var(--color-surface-2); font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    code { font-family: var(--font-mono); font-size: .86em; }
+
+    .other-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 1rem;
+    }
+    .mini-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-m);
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+    .mini-card h3 { margin: 0; font-size: 1.02rem; }
+    .mini-card p { margin: 0; color: var(--color-text-muted); font-size: .9rem; }
+
+    footer {
+      border-top: 1px solid var(--color-border);
+      padding-block: 2rem 3rem;
+      color: var(--color-text-muted);
+      font-size: .9rem;
+    }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="https://tesseratilling.app/">
+        <img src="./assets/tessera.svg" alt="" width="28" height="28" />
+        <span>Tessera Packages</span>
+      </a>
+      <nav class="nav" aria-label="Package navigation">
+        <a href="https://tesseratilling.app/">Website</a>
+        <a href="https://tesseratilling.app/en/download/">Downloads</a>
+        <a href="https://tesseratilling.app/en/docs/install/">Install guide</a>
+        <a href="https://github.com/fabioluciano/tessera">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      @STATUS_BADGE@
+      <h1>Package repositories for Tessera</h1>
+      <p class="lead">
+        Install and update Tessera through native package managers. This host serves GPG-signed
+        <strong>APT</strong> (<code>.deb</code>) and <strong>RPM</strong> (<code>.rpm</code>) repositories,
+        alongside our official <strong>Homebrew</strong> tap, <strong>AUR</strong> mirror, and direct release formats.
+      </p>
+      <div class="jump-links">
+        <a class="pill primary" href="#repositories">Managed repositories</a>
+        <a class="pill" href="#indexed">Indexed .deb / .rpm files</a>
+        <a class="pill" href="#other-formats">Flatpak, AppImage, Windows &amp; Source</a>
+        <a class="pill" href="./tessera.gpg">Public GPG key</a>
+      </div>
+    </section>
+
+    <section id="repositories" aria-labelledby="repositories-title">
+      <h2 id="repositories-title">Managed repositories</h2>
+      <p class="section-intro">
+        Add the repository once so future releases arrive through normal system updates.
+      </p>
+
+      <div class="repo-grid">
+        <article class="card t1" id="repo-apt">
+          <div class="card-head">
+            <h3>Debian / Ubuntu (APT)</h3>
+            <span class="badge">amd64 · arm64</span>
+          </div>
+          <p>GPG-signed static APT repository hosted on this domain. Install <code>tessera-ui-gtk</code> (XFCE/GNOME) or <code>tessera-ui-qt</code> (KDE Plasma).</p>
+          <div class="code-wrap">
+            <pre><code>curl -fsSL @BASE_URL@/tessera.gpg \
+  | sudo tee /usr/share/keyrings/tessera.gpg &gt;/dev/null
+echo "deb [signed-by=/usr/share/keyrings/tessera.gpg] @BASE_URL@/apt stable main" \
+  | sudo tee /etc/apt/sources.list.d/tessera.list
+sudo apt update
+sudo apt install tessera tessera-ui-gtk</code></pre>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <p><a href="./tessera.gpg">Download tessera.gpg</a> · <a href="./apt/dists/stable/InRelease">InRelease</a></p>
+        </article>
+
+        <article class="card t2" id="repo-rpm">
+          <div class="card-head">
+            <h3>Fedora (DNF / RPM)</h3>
+            <span class="badge">x86_64 · aarch64</span>
+          </div>
+          <p>GPG-signed RPM packages and <code>repodata</code> hosted on this domain. Replace <code>tessera-ui-gtk</code> with <code>tessera-ui-qt</code> on KDE Plasma.</p>
+          <div class="code-wrap">
+            <pre><code>sudo curl -fsSL @BASE_URL@/tessera.repo \
+  -o /etc/yum.repos.d/tessera.repo
+sudo dnf install tessera tessera-ui-gtk</code></pre>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <p><a href="./tessera.repo">Download tessera.repo</a> · <a href="./tessera.asc">ASCII GPG key</a></p>
+        </article>
+
+        <article class="card t3" id="repo-homebrew">
+          <div class="card-head">
+            <h3>macOS (Homebrew Tap)</h3>
+            <span class="badge">arm64 universal</span>
+          </div>
+          <p>Official cask tap at <a href="https://github.com/tessera-tiling/homebrew-tessera-tilling"><code>tessera-tiling/homebrew-tessera-tilling</code></a>.</p>
+          <div class="code-wrap">
+            <pre><code>brew install --cask tessera-tiling/tessera-tilling/tessera</code></pre>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <div class="card-note">
+            Ad-hoc signed build: allow Tessera under <strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong> and grant Accessibility.
+            <a href="https://tesseratilling.app/en/docs/profile-macos/">macOS guide</a>.
+          </div>
+        </article>
+
+        <article class="card t4" id="repo-aur">
+          <div class="card-head">
+            <h3>Arch Linux (AUR)</h3>
+            <span class="badge">x86_64 · aarch64</span>
+          </div>
+          <p>Split package <code>tessera-tiling</code> (base, GTK, Qt) maintained via <a href="https://github.com/tessera-tiling/aur-tessera-tilling"><code>tessera-tiling/aur-tessera-tilling</code></a>.</p>
+          <div class="code-wrap">
+            <pre><code>git clone https://aur.archlinux.org/tessera-tiling.git
+cd tessera-tiling
+makepkg -si</code></pre>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <p><a href="https://tesseratilling.app/en/docs/install/">Arch install notes</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="indexed" aria-labelledby="indexed-title">
+      <h2 id="indexed-title">Indexed APT &amp; RPM packages</h2>
+      <p class="section-intro">
+        Direct links to the <code>.deb</code> and <code>.rpm</code> files currently indexed in this repository (latest 3 releases).
+      </p>
+      @INDEXED_PACKAGES@
+    </section>
+
+    <section id="other-formats" aria-labelledby="other-title">
+      <h2 id="other-title">All other packages &amp; distribution channels</h2>
+      <p class="section-intro">
+        Every release artifact and verification file is published on <a href="https://github.com/fabioluciano/tessera/releases">GitHub Releases</a> and summarized on <a href="https://tesseratilling.app/en/download/">tesseratilling.app/en/download</a>.
+      </p>
+
+      <div class="other-grid">
+        <article class="mini-card">
+          <h3>Flatpak (Linux XFCE/X11)</h3>
+          <p>Sandboxed <code>.flatpak</code> bundles for <code>x86_64</code> and <code>aarch64</code>.</p>
+          <div class="code-wrap">
+            <pre><code>flatpak install --user ./tessera-&lt;version&gt;-linux-&lt;arch&gt;.flatpak</code></pre>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+        </article>
+
+        <article class="mini-card">
+          <h3>AppImage (Linux)</h3>
+          <p>Portable single-file Linux executables for <code>x86_64</code> and <code>aarch64</code>.</p>
+          <div class="code-wrap">
+            <pre><code>chmod +x tessera-&lt;version&gt;-linux-&lt;arch&gt;.AppImage
+./tessera-&lt;version&gt;-linux-&lt;arch&gt;.AppImage</code></pre>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+        </article>
+
+        <article class="mini-card">
+          <h3>Portable Tarball (.tar.gz)</h3>
+          <p>Self-contained binaries and UI plugins for <code>x86_64</code> and <code>aarch64</code>.</p>
+          <div class="code-wrap">
+            <pre><code>tar xzf tessera-&lt;version&gt;-linux-&lt;arch&gt;.tar.gz</code></pre>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+        </article>
+
+        <article class="mini-card">
+          <h3>Windows 11 (.msi &amp; .zip / winget)</h3>
+          <p><code>x64</code> and <code>arm64</code> WiX installers, portable ZIPs, and planned <code>fabioluciano.Tessera</code> winget manifest.</p>
+          <div class="code-wrap">
+            <pre><code>msiexec /i tessera-&lt;version&gt;-windows-x64.msi</code></pre>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+        </article>
+
+        <article class="mini-card">
+          <h3>Build from source</h3>
+          <p>Compile directly from the repository with Rust and Cargo.</p>
+          <div class="code-wrap">
+            <pre><code>cargo build --release --locked -p tessera-app -p tessera-worker -p tessera-ui-plugin-gtk</code></pre>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+        </article>
+
+        <article class="mini-card">
+          <h3>Verify release checksums</h3>
+          <p>Verify release attestation and file hashes before installing.</p>
+          <div class="code-wrap">
+            <pre><code>gh attestation verify SHA256SUMS -R fabioluciano/tessera
+sha256sum -c --ignore-missing SHA256SUMS</code></pre>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell foot">
+      <span>Tessera · MIT License · Automated via GitHub Actions</span>
+      <div class="foot-links">
+        <a href="./tessera.gpg">tessera.gpg</a>
+        <a href="./tessera.asc">tessera.asc</a>
+        <a href="./tessera.repo">tessera.repo</a>
+        <a href="https://tesseratilling.app/">tesseratilling.app</a>
+        <a href="https://github.com/tessera-tiling/pkg-tessera-tilling">Source repo</a>
+      </div>
+    </div>
+  </footer>
+
+  <span class="sr-only" role="status" aria-live="polite" id="copy-status"></span>
+  <script>
+    const status = document.getElementById('copy-status');
+    for (const btn of document.querySelectorAll('.copy-btn')) {
+      btn.addEventListener('click', async () => {
+        const pre = btn.previousElementSibling;
+        const text = (pre?.textContent || '').trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = 'Copied';
+          if (status) status.textContent = 'Copied command to clipboard.';
+          setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+        } catch {
+          btn.textContent = 'Copy failed';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

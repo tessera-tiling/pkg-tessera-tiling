@@ -121,36 +121,57 @@ repo_gpgcheck=1
 gpgkey=${BASE_URL}/tessera.asc
 EOF
 
-cat > "$OUT_DIR/index.html" <<EOF
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tessera Linux Package Repository</title>
-  <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.6; }
-    pre { background: #f4f4f5; padding: 1rem; border-radius: 8px; overflow-x: auto; }
-    @media (prefers-color-scheme: dark) { body { background: #111315; color: #eceef0; } pre { background: #1c1f24; } }
-  </style>
-</head>
-<body>
-  <h1>Tessera Linux Package Repository</h1>
-  <p>Static APT and RPM repositories built from official releases of <a href="https://github.com/fabioluciano/tessera">fabioluciano/tessera</a>.</p>
+if [[ -d "web/assets" ]]; then
+  mkdir -p "$OUT_DIR/assets"
+  cp -R web/assets/. "$OUT_DIR/assets/"
+fi
 
-  <h2>Debian / Ubuntu (APT)</h2>
-  <pre><code>curl -fsSL ${BASE_URL}/tessera.gpg | sudo tee /usr/share/keyrings/tessera.gpg &gt;/dev/null
-echo "deb [signed-by=/usr/share/keyrings/tessera.gpg] ${BASE_URL}/apt stable main" | sudo tee /etc/apt/sources.list.d/tessera.list
-sudo apt update
-sudo apt install tessera tessera-ui-gtk   # or tessera-ui-qt on KDE Plasma</code></pre>
+python3 - "$OUT_DIR" "$BASE_URL" <<'PY'
+import html
+import sys
+from pathlib import Path
 
-  <h2>Fedora (DNF)</h2>
-  <pre><code>sudo curl -fsSL ${BASE_URL}/tessera.repo -o /etc/yum.repos.d/tessera.repo
-sudo dnf install tessera tessera-ui-gtk   # or tessera-ui-qt on KDE Plasma</code></pre>
+out_dir = Path(sys.argv[1])
+base_url = sys.argv[2]
 
-  <p><a href="https://tesseratilling.app/en/docs/install/">Full installation guide</a></p>
-</body>
-</html>
-EOF
+rows: list[tuple[str, str, str, str]] = []
+for deb in sorted((out_dir / "apt" / "pool" / "main").glob("*.deb")):
+    arch = "arm64" if "_arm64.deb" in deb.name else "amd64"
+    rows.append(("APT (.deb)", arch, deb.name, f"./apt/pool/main/{deb.name}"))
+
+for arch in ("x86_64", "aarch64"):
+    for rpm in sorted((out_dir / "rpm" / arch).glob("*.rpm")):
+        rows.append(("RPM (.rpm)", arch, rpm.name, f"./rpm/{arch}/{rpm.name}"))
+
+if rows:
+    badge = f'<span class="eyebrow ok">{len(rows)} package file(s) indexed</span>'
+    body_rows = "\n".join(
+        f'          <tr><td>{html.escape(kind)}</td><td><code>{html.escape(arch)}</code></td>'
+        f'<td><a href="{html.escape(href)}"><code>{html.escape(name)}</code></a></td></tr>'
+        for kind, arch, name, href in rows
+    )
+    indexed_html = (
+        '<div class="table-wrap"><table>'
+        '<thead><tr><th>Format</th><th>Arch</th><th>Package file</th></tr></thead>'
+        f'<tbody>\n{body_rows}\n        </tbody></table></div>'
+    )
+else:
+    badge = '<span class="eyebrow mid">Pre-release · awaiting first public release</span>'
+    indexed_html = (
+        '<div class="card-note">'
+        'No <code>.deb</code> or <code>.rpm</code> release artifacts are indexed yet. '
+        'Once the first release of <a href="https://github.com/fabioluciano/tessera">fabioluciano/tessera</a> '
+        'is published, this table populates automatically.'
+        '</div>'
+    )
+
+template = Path("web/index.html").read_text(encoding="utf-8")
+rendered = (
+    template.replace("@BASE_URL@", html.escape(base_url, quote=True))
+    .replace("@STATUS_BADGE@", badge)
+    .replace("@INDEXED_PACKAGES@", indexed_html)
+)
+(out_dir / "index.html").write_text(rendered, encoding="utf-8")
+PY
 
 echo "build-repo: generated static repository in $OUT_DIR"
