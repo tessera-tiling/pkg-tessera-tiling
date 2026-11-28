@@ -1,9 +1,6 @@
 name: Build and deploy APT & RPM repositories
 
 on:
-  schedule:
-    # Poll fabioluciano/tessera every 6 hours so new .deb and .rpm releases are indexed automatically.
-    - cron: '0 */6 * * *'
   repository_dispatch:
     types: [tessera-release]
   workflow_dispatch:

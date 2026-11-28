@@ -27,7 +27,7 @@ sudo dnf install tessera tessera-ui-gtk   # or tessera-ui-qt on KDE Plasma
 
 ## How automatic updates work
 
-- **[`.github/workflows/build-and-deploy.yml`](.github/workflows/build-and-deploy.yml)** runs every 6 hours (`schedule`), on `repository_dispatch` (`tessera-release`), on `push` to `main`, or manually via `workflow_dispatch`.
+- **[`.github/workflows/build-and-deploy.yml`](.github/workflows/build-and-deploy.yml)** is triggered by `fabioluciano/tessera` via `repository_dispatch` (`tessera-release`), on `push` to `main`, or manually via `workflow_dispatch`.
 - [`scripts/fetch-releases.py`](scripts/fetch-releases.py) downloads `.deb` and `.rpm` assets from the latest 3 published releases and verifies them against `SHA256SUMS`.
 - [`scripts/build-repo.sh`](scripts/build-repo.sh) signs `.rpm` packages, generates `apt/` (`apt-ftparchive`) and `rpm/` (`createrepo_c`) metadata, signs `InRelease`/`Release.gpg` and `repomd.xml.asc`, and deploys to GitHub Pages.
 
