@@ -490,10 +490,9 @@ makepkg -si</code></pre>
 
         <article class="mini-card">
           <h3>Verify release checksums</h3>
-          <p>Verify release attestation and file hashes before installing.</p>
+          <p>Verify the file hashes before installing.</p>
           <div class="code-wrap">
-            <pre><code>gh attestation verify SHA256SUMS -R tessera-tiling/tessera-tiling
-sha256sum -c --ignore-missing SHA256SUMS</code></pre>
+            <pre><code>sha256sum -c --ignore-missing SHA256SUMS</code></pre>
             <button type="button" class="copy-btn">Copy</button>
           </div>
         </article>
