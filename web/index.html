@@ -490,9 +490,10 @@ makepkg -si</code></pre>
 
         <article class="mini-card">
           <h3>Verify release checksums</h3>
-          <p>Verify the file hashes before installing.</p>
+          <p>Verify the signed checksum list and the file hashes before installing.</p>
           <div class="code-wrap">
-            <pre><code>sha256sum -c --ignore-missing SHA256SUMS</code></pre>
+            <pre><code>gpg --verify SHA256SUMS.asc SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS</code></pre>
             <button type="button" class="copy-btn">Copy</button>
           </div>
         </article>
