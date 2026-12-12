@@ -126,7 +126,7 @@ if [[ -d "web/assets" ]]; then
   cp -R web/assets/. "$OUT_DIR/assets/"
 fi
 
-python3 - "$OUT_DIR" "$BASE_URL" <<'PY'
+python3 - "$OUT_DIR" "$BASE_URL" "$IN_DIR" <<'PY'
 import html
 import sys
 from pathlib import Path
@@ -165,11 +165,78 @@ else:
         '</div>'
     )
 
+def platform_of(name: str) -> str:
+    n = name.lower()
+    if n.endswith((".deb", ".rpm")):
+        return "Linux packages (.deb / .rpm)"
+    if n.endswith((".appimage", ".flatpak", ".tar.gz")) and "windows" not in n and "macos" not in n:
+        return "Linux portable (AppImage / Flatpak / tarball)"
+    if n.endswith((".msi", ".zip", ".exe")) or "windows" in n:
+        return "Windows"
+    if n.endswith((".dmg", ".pkg")) or "macos" in n:
+        return "macOS"
+    return "Checksums, signatures and other files"
+
+
+def human_size(size) -> str:
+    if not isinstance(size, int):
+        return ""
+    value = float(size)
+    for unit in ("B", "KiB", "MiB", "GiB"):
+        if value < 1024 or unit == "GiB":
+            return f"{value:.0f} {unit}" if unit == "B" else f"{value:.1f} {unit}"
+        value /= 1024
+    return ""
+
+
+manifest_path = Path(sys.argv[3]) / "releases.json"
+release_files_html = (
+    '<div class="card-note">The release file list appears here once the first release of '
+    '<a href="https://github.com/tessera-tiling/tessera-tiling/releases">tessera-tiling/tessera-tiling</a> is published.</div>'
+)
+if manifest_path.is_file():
+    import json
+
+    releases = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if releases:
+        latest = releases[0]
+        groups: dict[str, list[dict]] = {}
+        for asset in latest["assets"]:
+            groups.setdefault(platform_of(asset["name"]), []).append(asset)
+        order = [
+            "Linux packages (.deb / .rpm)",
+            "Linux portable (AppImage / Flatpak / tarball)",
+            "Windows",
+            "macOS",
+            "Checksums, signatures and other files",
+        ]
+        parts = [
+            f'<p class="section-intro">Release <a href="{html.escape(latest["url"] or "#", quote=True)}"><code>{html.escape(latest["tag"])}</code></a>'
+            f'{" (pre-release)" if latest.get("prerelease") else ""}, {len(latest["assets"])} files. '
+            'Verify downloads against <code>SHA256SUMS</code> before installing.</p>'
+        ]
+        for group in order:
+            items = sorted(groups.get(group, []), key=lambda a: a["name"])
+            if not items:
+                continue
+            body = "\n".join(
+                f'          <tr><td><a href="{html.escape(a["url"], quote=True)}"><code>{html.escape(a["name"])}</code></a></td>'
+                f'<td>{html.escape(human_size(a.get("size")))}</td></tr>'
+                for a in items
+            )
+            parts.append(
+                f'<h3>{html.escape(group)}</h3><div class="table-wrap"><table>'
+                '<thead><tr><th>File</th><th>Size</th></tr></thead>'
+                f'<tbody>\n{body}\n        </tbody></table></div>'
+            )
+        release_files_html = "\n".join(parts)
+
 template = Path("web/index.html").read_text(encoding="utf-8")
 rendered = (
     template.replace("@BASE_URL@", html.escape(base_url, quote=True))
     .replace("@STATUS_BADGE@", badge)
     .replace("@INDEXED_PACKAGES@", indexed_html)
+    .replace("@RELEASE_FILES@", release_files_html)
 )
 (out_dir / "index.html").write_text(rendered, encoding="utf-8")
 PY

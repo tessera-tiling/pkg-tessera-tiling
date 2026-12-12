@@ -44,7 +44,7 @@ def parse_sha256sums(text: str) -> dict[str, str]:
 
 def select_releases(releases: list[dict], keep: int) -> list[dict]:
     published = [
-        r for r in releases if not r.get("draft") and not r.get("prerelease") and r.get("tag_name")
+        r for r in releases if not r.get("draft") and r.get("tag_name")
     ]
     return published[:keep]
 
@@ -100,6 +100,7 @@ def run_selftest() -> None:
 
     releases = [
         {"tag_name": "v0.4.0-rc.1", "draft": False, "prerelease": True, "assets": []},
+        {"tag_name": "v0.4.0-rc.0", "draft": True, "prerelease": True, "assets": []},
         {"tag_name": "v0.4.0", "draft": True, "prerelease": False, "assets": []},
         {
             "tag_name": "v0.3.0",
@@ -116,7 +117,7 @@ def run_selftest() -> None:
         {"tag_name": "v0.1.0", "draft": False, "prerelease": False, "assets": []},
     ]
     kept = select_releases(releases, keep=2)
-    assert [r["tag_name"] for r in kept] == ["v0.3.0", "v0.2.0"]
+    assert [r["tag_name"] for r in kept] == ["v0.4.0-rc.1", "v0.3.0"]
 
     assert classify_asset("tessera_0.3.0-1_amd64.deb") == "deb"
     assert classify_asset("tessera-ui-gtk_0.3.0-1_arm64.deb") == "deb"
@@ -164,6 +165,24 @@ def main() -> int:
     if not selected:
         print("fetch-releases: no published releases yet")
         return 0
+
+    manifest = [
+        {
+            "tag": rel["tag_name"],
+            "url": rel.get("html_url"),
+            "prerelease": bool(rel.get("prerelease")),
+            "published_at": rel.get("published_at"),
+            "assets": [
+                {"name": a.get("name"), "size": a.get("size"), "url": a.get("browser_download_url")}
+                for a in rel.get("assets") or []
+                if a.get("name") and a.get("browser_download_url")
+            ],
+        }
+        for rel in selected
+    ]
+    if not args.dry_run:
+        args.out_dir.mkdir(parents=True, exist_ok=True)
+        (args.out_dir / "releases.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
     count = 0
     for rel in selected:
