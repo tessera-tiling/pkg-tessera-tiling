@@ -399,7 +399,11 @@ sudo dnf install tessera tessera-ui-gtk</code></pre>
             <h3>macOS (Homebrew Tap)</h3>
             <span class="badge">arm64 universal</span>
           </div>
-          <p>The Homebrew cask is pending publication. Download the macOS DMG from <a href="#release-files">Release files</a>.</p>
+          <p>Official cask tap at <a href="https://github.com/tessera-tiling/homebrew-tessera-tiling"><code>tessera-tiling/homebrew-tessera-tiling</code></a>.</p>
+          <div class="code-wrap">
+            <pre><code>brew install --cask tessera-tiling/tessera-tiling/tessera</code></pre>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
           <div class="card-note">
             Ad-hoc signed build: allow Tessera under <strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong> and grant Accessibility.
             <a href="https://tesseratiling.app/en/docs/profile-macos/">macOS guide</a>.
@@ -411,7 +415,13 @@ sudo dnf install tessera tessera-ui-gtk</code></pre>
             <h3>Arch Linux (AUR)</h3>
             <span class="badge">x86_64 · aarch64</span>
           </div>
-          <p>The <code>tessera-tiling-bin</code> AUR package is pending publication. For now, use the <a href="#other-formats">portable Linux tarball</a> from <a href="#release-files">Release files</a>.</p>
+          <p>Split package <code>tessera-tiling-bin</code> (base, GTK, Qt), installed from the released binaries maintained via <a href="https://github.com/tessera-tiling/aur-tessera-tiling"><code>tessera-tiling/aur-tessera-tiling</code></a>.</p>
+          <div class="code-wrap">
+            <pre><code>git clone https://aur.archlinux.org/tessera-tiling-bin.git
+cd tessera-tiling-bin
+makepkg -si</code></pre>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
           <p><a href="https://tesseratiling.app/en/docs/install/">Arch install notes</a></p>
         </article>
       </div>
