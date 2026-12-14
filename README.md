@@ -4,7 +4,7 @@
 
 Download portal and GPG-signed static **APT** (`.deb`) and **RPM** (`.rpm`) repositories for [**Tessera**](https://tesseratiling.app/), synchronized automatically from published releases of [`tessera-tiling/tessera-tiling`](https://github.com/tessera-tiling/tessera-tiling).
 
-> **Pre-release status:** The portal at [`https://pkg.tesseratiling.app`](https://pkg.tesseratiling.app) is live, and the APT/RPM repository metadata is published on every run. Package artifacts (`.deb` / `.rpm`) will appear automatically as soon as the first public release tag of `tessera-tiling/tessera-tiling` is published.
+The portal at [`https://pkg.tesseratiling.app`](https://pkg.tesseratiling.app) lists the current release assets and APT/RPM repository contents.
 
 ## End-user installation
 
@@ -19,7 +19,7 @@ sudo apt update
 sudo apt install tessera tessera-ui-gtk
 ```
 
-Replace `tessera-ui-gtk` with `tessera-ui-adwaita` (GNOME) or `tessera-ui-qt` (KDE Plasma) if needed.
+Replace `tessera-ui-gtk` with `tessera-ui-qt` (KDE Plasma) if needed.
 
 ### Fedora (`dnf`)
 
@@ -29,12 +29,12 @@ sudo curl -fsSL https://pkg.tesseratiling.app/tessera.repo \
 sudo dnf install tessera tessera-ui-gtk
 ```
 
-Replace `tessera-ui-gtk` with `tessera-ui-adwaita` (GNOME) or `tessera-ui-qt` (KDE Plasma) if needed.
+Replace `tessera-ui-gtk` with `tessera-ui-qt` (KDE Plasma) if needed.
 
 ### Other official distribution channels
 
-- **Arch Linux (AUR):** [`tessera-tiling/aur-tessera-tiling`](https://github.com/tessera-tiling/aur-tessera-tiling)
-- **macOS (Homebrew):** [`tessera-tiling/homebrew-tessera-tiling`](https://github.com/tessera-tiling/homebrew-tessera-tiling) (`brew install --cask tessera-tiling/tessera-tiling/tessera`)
+- **Arch Linux (AUR):** Publication is pending. Use the portable Linux tarball.
+- **macOS (Homebrew):** Publication is pending. Use the macOS DMG.
 - **Windows / Direct artifacts:** [GitHub Releases](https://github.com/tessera-tiling/tessera-tiling/releases)
 
 ## Signing key

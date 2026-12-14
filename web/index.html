@@ -399,11 +399,7 @@ sudo dnf install tessera tessera-ui-gtk</code></pre>
             <h3>macOS (Homebrew Tap)</h3>
             <span class="badge">arm64 universal</span>
           </div>
-          <p>Official cask tap at <a href="https://github.com/tessera-tiling/homebrew-tessera-tiling"><code>tessera-tiling/homebrew-tessera-tiling</code></a>.</p>
-          <div class="code-wrap">
-            <pre><code>brew install --cask tessera-tiling/tessera-tiling/tessera</code></pre>
-            <button type="button" class="copy-btn">Copy</button>
-          </div>
+          <p>The Homebrew cask is pending publication. Download the macOS DMG from <a href="#release-files">Release files</a>.</p>
           <div class="card-note">
             Ad-hoc signed build: allow Tessera under <strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong> and grant Accessibility.
             <a href="https://tesseratiling.app/en/docs/profile-macos/">macOS guide</a>.
@@ -415,13 +411,7 @@ sudo dnf install tessera tessera-ui-gtk</code></pre>
             <h3>Arch Linux (AUR)</h3>
             <span class="badge">x86_64 · aarch64</span>
           </div>
-          <p>Split package <code>tessera-tiling-bin</code> (base, GTK, Qt), installed from the released binaries maintained via <a href="https://github.com/tessera-tiling/aur-tessera-tiling"><code>tessera-tiling/aur-tessera-tiling</code></a>.</p>
-          <div class="code-wrap">
-            <pre><code>git clone https://aur.archlinux.org/tessera-tiling-bin.git
-cd tessera-tiling-bin
-makepkg -si</code></pre>
-            <button type="button" class="copy-btn">Copy</button>
-          </div>
+          <p>The <code>tessera-tiling-bin</code> AUR package is pending publication. For now, use the <a href="#other-formats">portable Linux tarball</a> from <a href="#release-files">Release files</a>.</p>
           <p><a href="https://tesseratiling.app/en/docs/install/">Arch install notes</a></p>
         </article>
       </div>
@@ -443,6 +433,7 @@ makepkg -si</code></pre>
     <section id="other-formats" aria-labelledby="other-title">
       <h2 id="other-title">All other packages &amp; distribution channels</h2>
       <p class="section-intro">
+        Replace <code>&lt;version&gt;</code> and <code>&lt;arch&gt;</code> with the values in the downloaded filename.
         Every release artifact and verification file is published on <a href="https://github.com/tessera-tiling/tessera-tiling/releases">GitHub Releases</a>.
       </p>
 
@@ -477,28 +468,20 @@ makepkg -si</code></pre>
 
         <article class="mini-card">
           <h3>Windows 11 (.msi &amp; .zip / winget)</h3>
-          <p><code>x64</code> and <code>arm64</code> WiX installers, portable ZIPs, and planned <code>fabioluciano.Tessera</code> winget manifest.</p>
+          <p>Download the MSI from <a href="#release-files">Release files</a>. Replace <code>&lt;version&gt;</code> with the release version and <code>&lt;arch&gt;</code> with <code>x86_64</code> (x64) or <code>aarch64</code> (Arm64). Portable ZIPs are also available. The <code>fabioluciano.Tessera</code> winget manifest is planned.</p>
           <div class="code-wrap">
-            <pre><code>msiexec /i tessera-&lt;version&gt;-windows-x64.msi</code></pre>
-            <button type="button" class="copy-btn">Copy</button>
-          </div>
-        </article>
-
-        <article class="mini-card">
-          <h3>Build from source</h3>
-          <p>Compile directly from the repository with Rust and Cargo.</p>
-          <div class="code-wrap">
-            <pre><code>cargo build --release --locked -p tessera-app -p tessera-worker -p tessera-ui-plugin-gtk</code></pre>
+            <pre><code>msiexec /i tessera-&lt;version&gt;-windows-&lt;arch&gt;.msi</code></pre>
             <button type="button" class="copy-btn">Copy</button>
           </div>
         </article>
 
         <article class="mini-card">
           <h3>Verify release checksums</h3>
-          <p>Verify the signed checksum list and the file hashes before installing.</p>
+          <p>Download <code>SHA256SUMS</code> and <code>SHA256SUMS.asc</code> alongside your artifacts. The signing key fingerprint is <code>77803815A01A47E2812A920D9AF97664B04FA2E3</code>.</p>
           <div class="code-wrap">
-            <pre><code>gpg --verify SHA256SUMS.asc SHA256SUMS
-sha256sum -c --ignore-missing SHA256SUMS</code></pre>
+            <pre><code>curl -fsSLo tessera.gpg @BASE_URL@/tessera.gpg &amp;&amp;
+  gpgv --keyring ./tessera.gpg SHA256SUMS.asc SHA256SUMS &amp;&amp;
+  sha256sum -c --ignore-missing SHA256SUMS</code></pre>
             <button type="button" class="copy-btn">Copy</button>
           </div>
         </article>

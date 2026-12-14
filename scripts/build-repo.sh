@@ -171,10 +171,10 @@ def platform_of(name: str) -> str:
         return "Linux packages (.deb / .rpm)"
     if n.endswith((".appimage", ".flatpak", ".tar.gz")) and "windows" not in n and "macos" not in n:
         return "Linux portable (AppImage / Flatpak / tarball)"
-    if n.endswith((".msi", ".zip", ".exe")) or "windows" in n:
-        return "Windows"
     if n.endswith((".dmg", ".pkg")) or "macos" in n:
         return "macOS"
+    if n.endswith((".msi", ".exe")) or "windows" in n:
+        return "Windows"
     return "Checksums, signatures and other files"
 
 
