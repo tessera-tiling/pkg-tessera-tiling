@@ -19,7 +19,7 @@ sudo apt update
 sudo apt install tessera tessera-ui-gtk
 ```
 
-Replace `tessera-ui-gtk` with `tessera-ui-qt` (KDE Plasma) if needed.
+Replace `tessera-ui-gtk` with `tessera-ui-qt` (KDE Plasma) if needed. On KDE Plasma (Wayland), also run `tessera kwin-script install` once as your own user, then log out and back in. The package does not install the per-user KWin script. On GNOME (Wayland), run `tessera gnome-extension install` the same way.
 
 ### Fedora (`dnf`)
 
@@ -29,7 +29,7 @@ sudo curl -fsSL https://pkg.tesseratiling.app/tessera.repo \
 sudo dnf install tessera tessera-ui-gtk
 ```
 
-Replace `tessera-ui-gtk` with `tessera-ui-qt` (KDE Plasma) if needed.
+Replace `tessera-ui-gtk` with `tessera-ui-qt` (KDE Plasma) if needed. On KDE Plasma (Wayland), also run `tessera kwin-script install` once as your own user, then log out and back in. The package does not install the per-user KWin script. On GNOME (Wayland), run `tessera gnome-extension install` the same way.
 
 ### Other official distribution channels
 

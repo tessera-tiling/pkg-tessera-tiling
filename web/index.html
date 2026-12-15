@@ -366,7 +366,7 @@
             <h3>Debian / Ubuntu (APT)</h3>
             <span class="badge">amd64 · arm64</span>
           </div>
-          <p>GPG-signed static APT repository hosted on this domain. Install <code>tessera-ui-gtk</code> (XFCE/GNOME) or <code>tessera-ui-qt</code> (KDE Plasma).</p>
+          <p>GPG-signed static APT repository hosted on this domain. Install <code>tessera-ui-gtk</code> (XFCE/GNOME) or <code>tessera-ui-qt</code> (KDE Plasma). On KDE Plasma (Wayland), then run <code>tessera kwin-script install</code> as your user and log out and back in; on GNOME (Wayland), run <code>tessera gnome-extension install</code>.</p>
           <div class="code-wrap">
             <pre><code>curl -fsSL @BASE_URL@/tessera.gpg \
   | sudo tee /usr/share/keyrings/tessera.gpg &gt;/dev/null
@@ -384,7 +384,7 @@ sudo apt install tessera tessera-ui-gtk</code></pre>
             <h3>Fedora (DNF / RPM)</h3>
             <span class="badge">x86_64 · aarch64</span>
           </div>
-          <p>GPG-signed RPM packages and <code>repodata</code> hosted on this domain. Replace <code>tessera-ui-gtk</code> with <code>tessera-ui-qt</code> on KDE Plasma.</p>
+          <p>GPG-signed RPM packages and <code>repodata</code> hosted on this domain. Replace <code>tessera-ui-gtk</code> with <code>tessera-ui-qt</code> on KDE Plasma. On KDE Plasma (Wayland), then run <code>tessera kwin-script install</code> as your user and log out and back in; on GNOME (Wayland), run <code>tessera gnome-extension install</code>.</p>
           <div class="code-wrap">
             <pre><code>sudo curl -fsSL @BASE_URL@/tessera.repo \
   -o /etc/yum.repos.d/tessera.repo
