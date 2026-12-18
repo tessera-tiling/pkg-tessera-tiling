@@ -1,534 +1,441 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tessera Packages · APT, RPM, Homebrew &amp; AUR Repositories</title>
-  <meta name="description" content="Official package repositories and distribution channels for Tessera: GPG-signed APT and RPM repositories, Homebrew tap, AUR mirror, and direct release artifacts." />
-  <link rel="icon" type="image/svg+xml" href="./assets/tessera.svg" />
-  <style>
-    :root {
-      color-scheme: light dark;
-      --vitral-teal: #0e93a1;
-      --vitral-orange: #e8590c;
-      --vitral-pink: #e0457b;
-      --vitral-green: #1f9d55;
-      --teal-800: #095e67;
-      --teal-700: #0b747f;
-      --teal-300: #79cfd8;
-      --teal-200: #b0e3e8;
-      --gray-0: #fff;
-      --gray-50: #f6f8fb;
-      --gray-100: #eaeff5;
-      --gray-200: #d3dce6;
-      --gray-500: #6b7c8c;
-      --gray-600: #4a5b6b;
-      --gray-900: #17222d;
-      --gray-dk-950: #0e151c;
-      --gray-dk-900: #17212b;
-      --gray-dk-800: #1f2c38;
-      --gray-dk-700: #2e3e4d;
-      --gray-dk-300: #aebccb;
-      --gray-dk-50: #e8eef4;
-      --ok-700: #17603a;
-      --ok-100: #ddf1e5;
-      --ok-300: #9be3b9;
-      --ok-900: #173d29;
-      --mid-700: #6b4a00;
-      --mid-100: #fbebc2;
-      --mid-300: #f4d27a;
-      --mid-900: #43340a;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tessera Packages · APT, RPM, Homebrew &amp; AUR Repositories</title>
+<meta name="description" content="Official package repositories and distribution channels for Tessera: GPG-signed APT and RPM repositories, Homebrew tap, AUR mirror, and direct release artifacts.">
+<link rel="canonical" href="https://pkg.tesseratiling.app/">
+<meta name="theme-color" content="#F3F5F6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tessera">
+<meta property="og:title" content="Tessera Packages · APT, RPM, Homebrew &amp; AUR Repositories">
+<meta property="og:description" content="Official package repositories and distribution channels for Tessera: GPG-signed APT and RPM repositories, Homebrew tap, AUR mirror, and direct release artifacts.">
+<meta property="og:url" content="https://pkg.tesseratiling.app/">
+<meta property="og:image" content="https://pkg.tesseratiling.app/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tessera logo above the words: Stop moving windows by hand. Tessera arranges them for you.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tessera Packages · APT, RPM, Homebrew &amp; AUR Repositories">
+<meta name="twitter:description" content="GPG-signed APT and RPM repositories, Homebrew tap, AUR mirror, and direct release artifacts for Tessera.">
+<meta name="twitter:image" content="https://pkg.tesseratiling.app/og-card.png">
+<meta name="twitter:image:alt" content="Tessera logo above the words: Stop moving windows by hand. Tessera arranges them for you.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tessera","url":"https://tesseratiling.app/","downloadUrl":"https://pkg.tesseratiling.app/","applicationCategory":"UtilitiesApplication","operatingSystem":"Linux, macOS, Windows 11","description":"Automatic window tiling for the desktop you already use.","image":"https://pkg.tesseratiling.app/og-card.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="icon" type="image/svg+xml" href="./assets/tessera.svg">
+<link rel="preload" href="./assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* self-hosted latin subsets from Google Fonts (SIL OFL 1.1, licences in assets/fonts/) */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 700;font-display:swap;src:url(./assets/fonts/bricolage-grotesque-latin.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(./assets/fonts/instrument-serif-latin.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(./assets/fonts/instrument-serif-italic-latin.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(./assets/fonts/ibm-plex-mono-400-latin.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(./assets/fonts/ibm-plex-mono-500-latin.woff2) format("woff2")}
+:root{
+  --paper:#F3F5F6; --paper-2:#E8ECEE; --ink:#1B2430; --graphite:#5A6472;
+  --teal:#0E93A1; --orange:#E8590C; --pink:#E0457B; --green:#1F9D55;
+  --verdigris:#0c7e8a;
+  --celadon:color-mix(in srgb,var(--teal) 16%,#fff);
+  --hair:rgba(27,36,48,.14);
+  --display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --head:"Instrument Serif", Georgia, serif;
+  --mono:"IBM Plex Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:5rem}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--display);font-optical-sizing:auto;font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--verdigris);text-decoration-thickness:1.5px;text-underline-offset:.2em}
+a:hover{color:#0a6b75}
+code{font-family:var(--mono);font-size:.88em}
+:focus-visible{outline:3px solid var(--verdigris);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-      --color-bg: var(--gray-50);
-      --color-surface: var(--gray-0);
-      --color-surface-2: var(--gray-100);
-      --color-text: var(--gray-900);
-      --color-text-muted: var(--gray-600);
-      --color-border: var(--gray-200);
-      --color-brand: var(--teal-700);
-      --color-on-brand: var(--gray-0);
-      --color-brand-hover: var(--teal-800);
-      --color-link: var(--color-brand);
-      --color-state-ok: var(--ok-700);
-      --color-state-ok-bg: var(--ok-100);
-      --color-state-mid: var(--mid-700);
-      --color-state-mid-bg: var(--mid-100);
+/* nav (same as the homepage) */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:2rem;padding:.9rem clamp(1.2rem,4vw,3rem);background:color-mix(in srgb,var(--paper) 78%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--hair)}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:650;font-size:1.15rem;text-decoration:none;letter-spacing:-.02em}
+.brand:hover{color:inherit}
+.brand small{font-weight:400;color:var(--graphite);font-size:1rem}
+.brand img{display:block}
+.nav ul{display:flex;gap:1.6rem;list-style:none;margin:0 0 0 auto;padding:0;font-size:.95rem}
+.nav ul a{text-decoration:none;color:var(--graphite)}
+.nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:inherit;font-weight:600;font-size:.98rem;padding:.72rem 1.25rem;border-radius:999px;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--verdigris);border-color:var(--verdigris);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.sm{padding:.45rem .95rem;font-size:.9rem}
+@media (max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}}
 
-      --font-sans: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", Cantarell, Roboto, "Noto Sans", system-ui, -apple-system, sans-serif;
-      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
-      --radius-s: 6px;
-      --radius-m: 12px;
-      --radius-l: 16px;
-      --shell: 1280px;
-    }
+.wrap{max-width:1500px;margin:0 auto;padding-inline:clamp(1.2rem,6vw,6rem)}
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --color-bg: var(--gray-dk-950);
-        --color-surface: var(--gray-dk-900);
-        --color-surface-2: var(--gray-dk-800);
-        --color-text: var(--gray-dk-50);
-        --color-text-muted: var(--gray-dk-300);
-        --color-border: var(--gray-dk-700);
-        --color-brand: var(--teal-300);
-        --color-on-brand: var(--gray-900);
-        --color-brand-hover: var(--teal-200);
-        --color-link: var(--color-brand);
-        --color-state-ok: var(--ok-300);
-        --color-state-ok-bg: var(--ok-900);
-        --color-state-mid: var(--mid-300);
-        --color-state-mid-bg: var(--mid-900);
-      }
-    }
+/* hero */
+.hero{padding-top:clamp(7.5rem,18vh,11rem);padding-bottom:clamp(3rem,8vh,5rem)}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1.6rem;font-size:.92rem;font-weight:600;color:var(--graphite)}
+.eyebrow::before{content:"";width:.6rem;height:.6rem;border-radius:2px;background:var(--graphite)}
+.eyebrow.ok{color:#17603a}.eyebrow.ok::before{background:var(--green)}
+.eyebrow.mid{color:#6b4a00}.eyebrow.mid::before{background:var(--orange)}
+.hero h1{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(2.9rem,8.4vw,8.4rem);line-height:.92;letter-spacing:-.025em}
+.hero h1 .l2{display:block;font-style:italic;color:var(--graphite);letter-spacing:-.02em}
+.hero h1 .w{display:inline-block;will-change:transform}
+.lede{max-width:52ch;font-size:clamp(1.1rem,1.5vw,1.3rem);color:var(--graphite);margin:2rem 0 1.8rem;line-height:1.55;text-wrap:pretty}
+.lede strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html { font-family: var(--font-sans); background: var(--color-bg); color: var(--color-text); line-height: 1.6; }
-    body { margin: 0; }
-    a { color: var(--color-link); text-decoration: none; }
-    a:hover { text-decoration: underline; text-underline-offset: .18em; }
-    :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+/* sections */
+section.block{padding-block:clamp(3.5rem,9vh,6.5rem)}
+.big{text-wrap:balance;margin:0 0 1rem;font-family:var(--head);font-weight:400;font-size:clamp(2.6rem,6vw,5.6rem);line-height:1;letter-spacing:-.02em;max-width:16ch}
+.section-intro{color:var(--graphite);max-width:62ch;margin:0 0 2rem;font-size:1.08rem;text-wrap:pretty}
 
-    .shell { width: min(100% - 2rem, var(--shell)); margin-inline: auto; }
+/* OS tabs (WAI-ARIA tabs; without JS the tablist stays hidden and every panel shows) */
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:2.2rem 0 .8rem;padding:.3rem;border:1px solid var(--hair);border-radius:999px;width:max-content;max-width:100%;background:#fff}
+.tabs[hidden]{display:none}
+.tab{font:inherit;font-weight:600;font-size:1rem;border:0;background:none;color:var(--graphite);padding:.6rem 1.2rem;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:.55rem;transition:background .25s,color .25s}
+.tab::before{content:"";width:.6rem;height:.6rem;border-radius:2px;background:var(--c)}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.detected{margin:0 0 1rem;font-size:.92rem;color:var(--graphite);min-height:1.4em}
+.os{--c:var(--teal);padding-top:1.5rem}
+.os[data-os=macos]{--c:var(--pink)}.os[data-os=windows]{--c:var(--orange)}
+.os-title{margin:2.4rem 0 .4rem;font-family:var(--head);font-weight:400;font-size:clamp(2rem,3.4vw,3rem);letter-spacing:-.02em;line-height:1}
+.js .os-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;margin:0}
+.js .os[hidden]{display:none}
+.js .os.enter{animation:enter .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(.6rem)}}
+.os h4{margin:3rem 0 0;font-family:var(--head);font-weight:400;font-size:clamp(1.6rem,2.4vw,2.2rem);letter-spacing:-.015em}
+.os h4+p{color:var(--graphite);margin:.3rem 0 0;max-width:62ch}
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: color-mix(in srgb, var(--color-surface) 88%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--color-border);
-    }
-    .bar {
-      width: min(100% - 2rem, var(--shell));
-      margin-inline: auto;
-      min-height: 4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      padding-block: .5rem;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: .65rem;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--color-text);
-      min-height: 2.75rem;
-    }
-    .brand:hover { text-decoration: none; }
-    .brand img { width: 28px; height: 28px; display: block; }
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-    }
-    .nav a {
-      color: var(--color-text-muted);
-      font-weight: 500;
-      min-height: 2.75rem;
-      display: inline-flex;
-      align-items: center;
-    }
-    .nav a:hover { color: var(--color-text); }
+/* one install method = one ruled row: what it is on the left, the command on the right */
+.method{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem clamp(2rem,4vw,4rem);padding:1.8rem 0 2rem;border-top:1.5px solid var(--ink)}
+.os h4+p+.method,.os h4+.method{margin-top:1.4rem}
+.method:last-child{border-bottom:1px solid var(--hair)}
+.method .what{display:flex;flex-direction:column;gap:.7rem}
+.method h3{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem .9rem;font-family:var(--head);font-weight:400;font-size:clamp(1.7rem,2.4vw,2.2rem);line-height:1.05;letter-spacing:-.015em}
+.method h3::before{content:"";width:.62rem;height:.62rem;border-radius:2px;background:var(--m,var(--c));align-self:center;flex:none}
+.method:nth-of-type(4n+2){--m:var(--orange)}.method:nth-of-type(4n+3){--m:var(--pink)}.method:nth-of-type(4n+4){--m:var(--green)}
+.badge{font:500 .8rem/1 var(--mono);color:var(--graphite);letter-spacing:.02em;white-space:nowrap}
+.method p{margin:0;color:var(--graphite);max-width:52ch;text-wrap:pretty}
+.method p code{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-weight:600;font-size:.95rem}
+.links span[aria-hidden]{display:none}
+.card-note{font-size:.95rem;padding:.9rem 1rem;border-radius:10px;background:var(--celadon);color:var(--ink);max-width:62ch}
+.card-note a{font-weight:600}
 
-    .hero {
-      padding-block: clamp(2.5rem, 5vw, 4.5rem) 2rem;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      font-size: .85rem;
-      font-weight: 600;
-      padding: .25rem .7rem;
-      border-radius: 999px;
-      background: var(--color-surface-2);
-      border: 1px solid var(--color-border);
-      color: var(--color-text-muted);
-      margin-bottom: 1rem;
-    }
-    .eyebrow.ok { background: var(--color-state-ok-bg); color: var(--color-state-ok); border-color: transparent; }
-    .eyebrow.mid { background: var(--color-state-mid-bg); color: var(--color-state-mid); border-color: transparent; }
-    h1 {
-      font-size: clamp(2rem, 4.2vw, 3.25rem);
-      line-height: 1.12;
-      letter-spacing: -.025em;
-      margin: 0 0 .85rem;
-      max-width: 18ch;
-    }
-    .lead {
-      font-size: clamp(1.05rem, 1.3vw, 1.2rem);
-      color: var(--color-text-muted);
-      max-width: 62ch;
-      margin: 0 0 1.5rem;
-    }
-    .jump-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .65rem;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: .4rem;
-      min-height: 2.75rem;
-      padding: 0 1rem;
-      border-radius: 999px;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      color: var(--color-text);
-      font-weight: 600;
-      font-size: .92rem;
-    }
-    .pill:hover { border-color: var(--color-brand); text-decoration: none; }
-    .pill.primary { background: var(--color-brand); color: var(--color-on-brand); border-color: var(--color-brand); }
-    .pill.primary:hover { background: var(--color-brand-hover); border-color: var(--color-brand-hover); }
+/* commands */
+.code-wrap{position:relative;align-self:start;min-width:0}
+pre{margin:0;padding:1.1rem 5.2rem 1.1rem 1.2rem;border-radius:12px;background:var(--ink);color:#E6ECF1;font:400 .88rem/1.65 var(--mono);overflow-x:auto;tab-size:2}
+pre code{font-size:inherit}
+.copy-btn{position:absolute;top:.55rem;right:.55rem;font:600 .82rem/1 var(--display);padding:.55rem .85rem;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
+.copy-btn:hover{background:var(--verdigris);border-color:var(--verdigris)}
+.copy-btn.done{background:var(--green);border-color:var(--green);color:#fff;background:#17603a}
+.no-js .copy-btn{display:none}
+.no-js pre{padding:1.1rem 1.2rem}
 
-    section { padding-block: 2rem 2.75rem; }
-    h2 {
-      font-size: clamp(1.45rem, 2.6vw, 2rem);
-      line-height: 1.2;
-      margin: 0 0 .5rem;
-      letter-spacing: -.015em;
-    }
-    .section-intro { color: var(--color-text-muted); margin: 0 0 1.5rem; max-width: 68ch; }
+/* generated tables (build-repo.sh markup, unchanged) */
+#release-files h3{margin:2.8rem 0 .8rem;font-family:var(--head);font-weight:400;font-size:clamp(1.6rem,2.4vw,2.2rem);letter-spacing:-.015em}
+.table-wrap{overflow-x:auto;border-top:1.5px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.8rem 1.2rem .8rem 0;border-bottom:1px solid var(--hair)}
+thead th{font-weight:600;color:var(--graphite);font-size:.88rem}
+td:last-child:not(:first-child){color:var(--graphite)}
+#release-files td:last-child{text-align:right;white-space:nowrap;font:400 .86rem var(--mono);padding-right:0}
+#release-files th:last-child{text-align:right;padding-right:0}
+td a{text-decoration:none;word-break:break-all}
+td a code{border-bottom:1.5px solid var(--hair);transition:border-color .2s}
+td a:hover code{border-color:var(--verdigris)}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:linear-gradient(90deg,var(--celadon),transparent 90%)}
+#indexed td:nth-child(2){font-family:var(--mono);font-size:.86rem;white-space:nowrap}
+.verify{margin-top:2rem}
 
-    .repo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
-      gap: 1.25rem;
-    }
-    .card {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-top: 4px solid var(--accent, var(--vitral-teal));
-      border-radius: var(--radius-m);
-      padding: 1.35rem;
-      display: flex;
-      flex-direction: column;
-      gap: .75rem;
-    }
-    .card.t1 { --accent: var(--vitral-teal); }
-    .card.t2 { --accent: var(--vitral-orange); }
-    .card.t3 { --accent: var(--vitral-pink); }
-    .card.t4 { --accent: var(--vitral-green); }
+footer{max-width:1500px;margin:0 auto;padding:3rem clamp(1.2rem,6vw,6rem) 4rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:baseline;color:var(--graphite);font-size:.95rem;border-top:1px solid var(--hair)}
+footer .fbrand{display:flex;align-items:center;gap:.5rem;font-weight:650;color:var(--ink);text-decoration:none;font-size:1.15rem;letter-spacing:-.02em;width:100%;margin-bottom:.4rem}
+footer .sign{font-size:clamp(1.4rem,2.4vw,2rem);color:var(--ink);font-family:var(--head);letter-spacing:-.01em;margin-right:auto;width:100%}
+footer .legal{margin-right:auto}
+footer .foot-links{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 
-    .card-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: .75rem;
-      flex-wrap: wrap;
-    }
-    .card h3 { margin: 0; font-size: 1.15rem; }
-    .badge {
-      font-size: .78rem;
-      font-weight: 600;
-      padding: .15rem .55rem;
-      border-radius: 999px;
-      background: var(--color-surface-2);
-      color: var(--color-text-muted);
-      border: 1px solid var(--color-border);
-    }
-    .card p { margin: 0; color: var(--color-text-muted); font-size: .95rem; }
-    .card-note {
-      font-size: .88rem;
-      padding: .65rem .8rem;
-      border-radius: var(--radius-s);
-      background: var(--color-surface-2);
-      color: var(--color-text-muted);
-    }
-
-    .code-wrap { position: relative; }
-    pre {
-      margin: 0;
-      padding: .9rem 4.5rem .9rem 1rem;
-      border-radius: var(--radius-s);
-      background: var(--color-surface-2);
-      border: 1px solid var(--color-border);
-      font-family: var(--font-mono);
-      font-size: .84rem;
-      line-height: 1.5;
-      overflow-x: auto;
-    }
-    .copy-btn {
-      position: absolute;
-      top: .45rem;
-      right: .45rem;
-      min-height: 2rem;
-      padding: 0 .65rem;
-      border-radius: var(--radius-s);
-      border: 1px solid var(--color-border);
-      background: var(--color-surface);
-      color: var(--color-text);
-      font: inherit;
-      font-size: .78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .copy-btn:hover { border-color: var(--color-brand); color: var(--color-brand); }
-
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-m);
-    }
-    table { width: 100%; border-collapse: collapse; font-size: .93rem; }
-    th, td { padding: .8rem 1rem; text-align: left; border-bottom: 1px solid var(--color-border); }
-    th { background: var(--color-surface-2); font-weight: 600; }
-    tr:last-child td { border-bottom: 0; }
-    code { font-family: var(--font-mono); font-size: .86em; }
-
-    .other-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-      gap: 1rem;
-    }
-    .mini-card {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-m);
-      padding: 1.1rem 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: .5rem;
-    }
-    .mini-card h3 { margin: 0; font-size: 1.02rem; }
-    .mini-card p { margin: 0; color: var(--color-text-muted); font-size: .9rem; }
-
-    footer {
-      border-top: 1px solid var(--color-border);
-      padding-block: 2rem 3rem;
-      color: var(--color-text-muted);
-      font-size: .9rem;
-    }
-    .foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-    }
-  </style>
+@media (max-width:900px){
+  .method{grid-template-columns:1fr}
+  .tabs{width:100%}.tab{flex:1;justify-content:center;padding-inline:.6rem}
+  pre{padding:3.3rem 1.2rem 1.1rem}
+}
+@media (max-width:420px){.cta .btn{flex:1 1 100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
 </head>
-<body>
-  <header>
-    <div class="bar">
-      <a class="brand" href="https://tesseratiling.app/">
-        <img src="./assets/tessera.svg" alt="" width="28" height="28" />
-        <span>Tessera Packages</span>
-      </a>
-      <nav class="nav" aria-label="Package navigation">
-        <a href="https://tesseratiling.app/">Website</a>
-        <a href="#repositories">Downloads</a>
-        <a href="https://tesseratiling.app/en/docs/install/">Install guide</a>
-        <a href="https://github.com/tessera-tiling/tessera-tiling">GitHub</a>
-      </nav>
-    </div>
-  </header>
+<body class="no-js">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Package navigation">
+  <a class="brand" href="https://tesseratiling.app/">
+    <img src="./assets/tessera.svg" alt="" width="32" height="32">
+    <span>Tessera <small>Packages</small></span>
+  </a>
+  <ul>
+    <li><a href="https://tesseratiling.app/">Website</a></li>
+    <li><a href="#repositories">Downloads</a></li>
+    <li><a href="https://tesseratiling.app/en/docs/install/">Install guide</a></li>
+    <li><a href="https://github.com/tessera-tiling/tessera-tiling">GitHub</a></li>
+  </ul>
+  <a class="btn sm" href="./tessera.gpg">Public GPG key</a>
+</nav>
 
-  <main class="shell">
-    <section class="hero">
-      @STATUS_BADGE@
-      <h1>Package repositories for Tessera</h1>
-      <p class="lead">
-        Install and update Tessera through native package managers. This host serves GPG-signed
-        <strong>APT</strong> (<code>.deb</code>) and <strong>RPM</strong> (<code>.rpm</code>) repositories,
-        alongside our official <strong>Homebrew</strong> tap, <strong>AUR</strong> mirror, and direct release formats.
-      </p>
-      <div class="jump-links">
-        <a class="pill primary" href="#repositories">Managed repositories</a>
-        <a class="pill" href="#indexed">Indexed .deb / .rpm files</a>
-        <a class="pill" href="#other-formats">Flatpak, AppImage, Windows &amp; Source</a>
-        <a class="pill" href="./tessera.gpg">Public GPG key</a>
+<main id="main">
+<header class="hero wrap">
+  @STATUS_BADGE@
+  <h1 aria-label="Package repositories for Tessera">
+    <span aria-hidden="true"><span class="w">Package</span> <span class="w">repositories</span></span>
+    <span class="l2" aria-hidden="true"><span class="w">for</span> <span class="w">Tessera.</span></span>
+  </h1>
+  <p class="lede">
+    Install and update Tessera through native package managers. This host serves GPG-signed
+    <strong>APT</strong> (<code>.deb</code>) and <strong>RPM</strong> (<code>.rpm</code>) repositories,
+    alongside our official <strong>Homebrew</strong> tap, <strong>AUR</strong> mirror, and direct release formats.
+  </p>
+  <div class="cta">
+    <a class="btn" href="#repositories">Managed repositories</a>
+    <a class="btn ghost" href="#indexed">Indexed .deb / .rpm files</a>
+    <a class="btn ghost" href="#other-formats">Flatpak, AppImage, Windows &amp; Source</a>
+    <a class="btn ghost" href="./tessera.gpg">Public GPG key</a>
+  </div>
+</header>
+
+<section class="block wrap" id="repositories" aria-labelledby="repositories-title">
+  <h2 class="big" id="repositories-title">Managed repositories</h2>
+  <p class="section-intro">Add the repository once so future releases arrive through normal system updates.</p>
+
+  <div class="tabs" role="tablist" aria-label="Operating system" hidden>
+    <button type="button" class="tab" role="tab" id="tab-linux" aria-controls="os-linux" aria-selected="true" style="--c:var(--teal)">Linux</button>
+    <button type="button" class="tab" role="tab" id="tab-macos" aria-controls="os-macos" aria-selected="false" tabindex="-1" style="--c:var(--pink)">macOS</button>
+    <button type="button" class="tab" role="tab" id="tab-windows" aria-controls="os-windows" aria-selected="false" tabindex="-1" style="--c:var(--orange)">Windows</button>
+  </div>
+  <p class="detected" id="detected" aria-live="polite"></p>
+
+  <div class="os" id="os-linux" data-os="linux">
+    <h3 class="os-title">Linux</h3>
+
+    <article class="method" id="repo-apt">
+      <div class="what">
+        <h3>Debian / Ubuntu (APT) <span class="badge">amd64 · arm64</span></h3>
+        <p>GPG-signed static APT repository hosted on this domain. Install <code>tessera-ui-gtk</code> (XFCE/GNOME) or <code>tessera-ui-qt</code> (KDE Plasma). On KDE Plasma (Wayland), then run <code>tessera kwin-script install</code> as your user and log out and back in; on GNOME (Wayland), run <code>tessera gnome-extension install</code>.</p>
+        <p class="links"><a href="./tessera.gpg">Download tessera.gpg</a><span aria-hidden="true">·</span><a href="./apt/dists/stable/InRelease">InRelease</a></p>
       </div>
-    </section>
-
-    <section id="repositories" aria-labelledby="repositories-title">
-      <h2 id="repositories-title">Managed repositories</h2>
-      <p class="section-intro">
-        Add the repository once so future releases arrive through normal system updates.
-      </p>
-
-      <div class="repo-grid">
-        <article class="card t1" id="repo-apt">
-          <div class="card-head">
-            <h3>Debian / Ubuntu (APT)</h3>
-            <span class="badge">amd64 · arm64</span>
-          </div>
-          <p>GPG-signed static APT repository hosted on this domain. Install <code>tessera-ui-gtk</code> (XFCE/GNOME) or <code>tessera-ui-qt</code> (KDE Plasma). On KDE Plasma (Wayland), then run <code>tessera kwin-script install</code> as your user and log out and back in; on GNOME (Wayland), run <code>tessera gnome-extension install</code>.</p>
-          <div class="code-wrap">
-            <pre><code>curl -fsSL @BASE_URL@/tessera.gpg \
+      <div class="code-wrap">
+        <pre><code>curl -fsSL @BASE_URL@/tessera.gpg \
   | sudo tee /usr/share/keyrings/tessera.gpg &gt;/dev/null
 echo "deb [signed-by=/usr/share/keyrings/tessera.gpg] @BASE_URL@/apt stable main" \
   | sudo tee /etc/apt/sources.list.d/tessera.list
 sudo apt update
 sudo apt install tessera tessera-ui-gtk</code></pre>
-            <button type="button" class="copy-btn">Copy</button>
-          </div>
-          <p><a href="./tessera.gpg">Download tessera.gpg</a> · <a href="./apt/dists/stable/InRelease">InRelease</a></p>
-        </article>
+        <button type="button" class="copy-btn">Copy</button>
+      </div>
+    </article>
 
-        <article class="card t2" id="repo-rpm">
-          <div class="card-head">
-            <h3>Fedora (DNF / RPM)</h3>
-            <span class="badge">x86_64 · aarch64</span>
-          </div>
-          <p>GPG-signed RPM packages and <code>repodata</code> hosted on this domain. Replace <code>tessera-ui-gtk</code> with <code>tessera-ui-qt</code> on KDE Plasma. On KDE Plasma (Wayland), then run <code>tessera kwin-script install</code> as your user and log out and back in; on GNOME (Wayland), run <code>tessera gnome-extension install</code>.</p>
-          <div class="code-wrap">
-            <pre><code>sudo curl -fsSL @BASE_URL@/tessera.repo \
+    <article class="method" id="repo-rpm">
+      <div class="what">
+        <h3>Fedora (DNF / RPM) <span class="badge">x86_64 · aarch64</span></h3>
+        <p>GPG-signed RPM packages and <code>repodata</code> hosted on this domain. Replace <code>tessera-ui-gtk</code> with <code>tessera-ui-qt</code> on KDE Plasma. On KDE Plasma (Wayland), then run <code>tessera kwin-script install</code> as your user and log out and back in; on GNOME (Wayland), run <code>tessera gnome-extension install</code>.</p>
+        <p class="links"><a href="./tessera.repo">Download tessera.repo</a><span aria-hidden="true">·</span><a href="./tessera.asc">ASCII GPG key</a></p>
+      </div>
+      <div class="code-wrap">
+        <pre><code>sudo curl -fsSL @BASE_URL@/tessera.repo \
   -o /etc/yum.repos.d/tessera.repo
 sudo dnf install tessera tessera-ui-gtk</code></pre>
-            <button type="button" class="copy-btn">Copy</button>
-          </div>
-          <p><a href="./tessera.repo">Download tessera.repo</a> · <a href="./tessera.asc">ASCII GPG key</a></p>
-        </article>
+        <button type="button" class="copy-btn">Copy</button>
+      </div>
+    </article>
 
-        <article class="card t3" id="repo-homebrew">
-          <div class="card-head">
-            <h3>macOS (Homebrew Tap)</h3>
-            <span class="badge">arm64 universal</span>
-          </div>
-          <p>Official cask tap at <a href="https://github.com/tessera-tiling/homebrew-tessera-tiling"><code>tessera-tiling/homebrew-tessera-tiling</code></a>.</p>
-          <div class="code-wrap">
-            <pre><code>brew install --cask tessera-tiling/tessera-tiling/tessera</code></pre>
-            <button type="button" class="copy-btn">Copy</button>
-          </div>
-          <div class="card-note">
-            Ad-hoc signed build: allow Tessera under <strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong> and grant Accessibility.
-            <a href="https://tesseratiling.app/en/docs/profile-macos/">macOS guide</a>.
-          </div>
-        </article>
-
-        <article class="card t4" id="repo-aur">
-          <div class="card-head">
-            <h3>Arch Linux (AUR)</h3>
-            <span class="badge">x86_64 · aarch64</span>
-          </div>
-          <p>Split package <code>tessera-tiling-bin</code> (base, GTK, Qt), installed from the released binaries maintained via <a href="https://github.com/tessera-tiling/aur-tessera-tiling"><code>tessera-tiling/aur-tessera-tiling</code></a>.</p>
-          <div class="code-wrap">
-            <pre><code>git clone https://aur.archlinux.org/tessera-tiling-bin.git
+    <article class="method" id="repo-aur">
+      <div class="what">
+        <h3>Arch Linux (AUR) <span class="badge">x86_64 · aarch64</span></h3>
+        <p>Split package <code>tessera-tiling-bin</code> (base, GTK, Qt), installed from the released binaries maintained via <a href="https://github.com/tessera-tiling/aur-tessera-tiling"><code>tessera-tiling/aur-tessera-tiling</code></a>.</p>
+        <p class="links"><a href="https://tesseratiling.app/en/docs/install/">Arch install notes</a></p>
+      </div>
+      <div class="code-wrap">
+        <pre><code>git clone https://aur.archlinux.org/tessera-tiling-bin.git
 cd tessera-tiling-bin
 makepkg -si</code></pre>
-            <button type="button" class="copy-btn">Copy</button>
-          </div>
-          <p><a href="https://tesseratiling.app/en/docs/install/">Arch install notes</a></p>
-        </article>
+        <button type="button" class="copy-btn">Copy</button>
       </div>
-    </section>
+    </article>
 
-    <section id="release-files" aria-labelledby="release-files-title">
-      <h2 id="release-files-title">Release files</h2>
-      @RELEASE_FILES@
-    </section>
+    <h4 id="other-formats">Portable formats</h4>
+    <p>Replace <code>&lt;version&gt;</code> and <code>&lt;arch&gt;</code> with the values in the downloaded filename.
+      Every release artifact and verification file is published on <a href="https://github.com/tessera-tiling/tessera-tiling/releases">GitHub Releases</a>.</p>
 
-    <section id="indexed" aria-labelledby="indexed-title">
-      <h2 id="indexed-title">Indexed APT &amp; RPM packages</h2>
-      <p class="section-intro">
-        Direct links to the <code>.deb</code> and <code>.rpm</code> files currently indexed in this repository (latest 3 releases).
-      </p>
-      @INDEXED_PACKAGES@
-    </section>
+    <article class="method">
+      <div class="what">
+        <h3>Flatpak (Linux XFCE/X11)</h3>
+        <p>Sandboxed <code>.flatpak</code> bundles for <code>x86_64</code> and <code>aarch64</code>. <a href="https://flathub.org/setup">Set up Flatpak and Flathub</a> first so Flatpak can find the GNOME runtime required by the bundle.</p>
+      </div>
+      <div class="code-wrap">
+        <pre><code>flatpak install --user ./tessera-&lt;version&gt;-linux-&lt;arch&gt;.flatpak</code></pre>
+        <button type="button" class="copy-btn">Copy</button>
+      </div>
+    </article>
 
-    <section id="other-formats" aria-labelledby="other-title">
-      <h2 id="other-title">All other packages &amp; distribution channels</h2>
-      <p class="section-intro">
-        Replace <code>&lt;version&gt;</code> and <code>&lt;arch&gt;</code> with the values in the downloaded filename.
-        Every release artifact and verification file is published on <a href="https://github.com/tessera-tiling/tessera-tiling/releases">GitHub Releases</a>.
-      </p>
-
-      <div class="other-grid">
-        <article class="mini-card">
-          <h3>Flatpak (Linux XFCE/X11)</h3>
-          <p>Sandboxed <code>.flatpak</code> bundles for <code>x86_64</code> and <code>aarch64</code>. <a href="https://flathub.org/setup">Set up Flatpak and Flathub</a> first so Flatpak can find the GNOME runtime required by the bundle.</p>
-          <div class="code-wrap">
-            <pre><code>flatpak install --user ./tessera-&lt;version&gt;-linux-&lt;arch&gt;.flatpak</code></pre>
-            <button type="button" class="copy-btn">Copy</button>
-          </div>
-        </article>
-
-        <article class="mini-card">
-          <h3>AppImage (Linux)</h3>
-          <p>Portable single-file Linux executables for <code>x86_64</code> and <code>aarch64</code>.</p>
-          <div class="code-wrap">
-            <pre><code>chmod +x tessera-&lt;version&gt;-linux-&lt;arch&gt;.AppImage
+    <article class="method">
+      <div class="what">
+        <h3>AppImage (Linux)</h3>
+        <p>Portable single-file Linux executables for <code>x86_64</code> and <code>aarch64</code>.</p>
+      </div>
+      <div class="code-wrap">
+        <pre><code>chmod +x tessera-&lt;version&gt;-linux-&lt;arch&gt;.AppImage
 ./tessera-&lt;version&gt;-linux-&lt;arch&gt;.AppImage</code></pre>
-            <button type="button" class="copy-btn">Copy</button>
-          </div>
-        </article>
+        <button type="button" class="copy-btn">Copy</button>
+      </div>
+    </article>
 
-        <article class="mini-card">
-          <h3>Portable Tarball (.tar.gz)</h3>
-          <p>Self-contained binaries and UI plugins for <code>x86_64</code> and <code>aarch64</code>.</p>
-          <div class="code-wrap">
-            <pre><code>tar xzf tessera-&lt;version&gt;-linux-&lt;arch&gt;.tar.gz</code></pre>
-            <button type="button" class="copy-btn">Copy</button>
-          </div>
-        </article>
+    <article class="method">
+      <div class="what">
+        <h3>Portable Tarball (.tar.gz)</h3>
+        <p>Self-contained binaries and UI plugins for <code>x86_64</code> and <code>aarch64</code>.</p>
+      </div>
+      <div class="code-wrap">
+        <pre><code>tar xzf tessera-&lt;version&gt;-linux-&lt;arch&gt;.tar.gz</code></pre>
+        <button type="button" class="copy-btn">Copy</button>
+      </div>
+    </article>
+  </div>
 
-        <article class="mini-card">
-          <h3>Windows 11 (.msi &amp; .zip / winget)</h3>
-          <p>Download the MSI from <a href="#release-files">Release files</a>. Replace <code>&lt;version&gt;</code> with the release version and <code>&lt;arch&gt;</code> with <code>x86_64</code> (x64) or <code>aarch64</code> (Arm64). Portable ZIPs are also available. The <code>TesseraTiling.Tessera</code> winget manifest is planned.</p>
-          <div class="code-wrap">
-            <pre><code>msiexec /i tessera-&lt;version&gt;-windows-&lt;arch&gt;.msi</code></pre>
-            <button type="button" class="copy-btn">Copy</button>
-          </div>
-        </article>
+  <div class="os" id="os-macos" data-os="macos">
+    <h3 class="os-title">macOS</h3>
+    <article class="method" id="repo-homebrew">
+      <div class="what">
+        <h3>macOS (Homebrew Tap) <span class="badge">arm64 universal</span></h3>
+        <p>Official cask tap at <a href="https://github.com/tessera-tiling/homebrew-tessera-tiling"><code>tessera-tiling/homebrew-tessera-tiling</code></a>.</p>
+        <div class="card-note">
+          Ad-hoc signed build: allow Tessera under <strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong> and grant Accessibility.
+          <a href="https://tesseratiling.app/en/docs/profile-macos/">macOS guide</a>.
+        </div>
+        <p class="links"><a href="#release-files">The .dmg and .zip are under Release files</a></p>
+      </div>
+      <div class="code-wrap">
+        <pre><code>brew install --cask tessera-tiling/tessera-tiling/tessera</code></pre>
+        <button type="button" class="copy-btn">Copy</button>
+      </div>
+    </article>
+  </div>
 
-        <article class="mini-card">
-          <h3>Verify release checksums</h3>
-          <p>Download <code>SHA256SUMS</code> and <code>SHA256SUMS.asc</code> alongside your artifacts. The signing key fingerprint is <code>77803815A01A47E2812A920D9AF97664B04FA2E3</code>.</p>
-          <div class="code-wrap">
-            <pre><code>curl -fsSLo tessera.gpg @BASE_URL@/tessera.gpg &amp;&amp;
+  <div class="os" id="os-windows" data-os="windows">
+    <h3 class="os-title">Windows</h3>
+    <article class="method">
+      <div class="what">
+        <h3>Windows 11 (.msi &amp; .zip / winget)</h3>
+        <p>Download the MSI from <a href="#release-files">Release files</a>. Replace <code>&lt;version&gt;</code> with the release version and <code>&lt;arch&gt;</code> with <code>x86_64</code> (x64) or <code>aarch64</code> (Arm64). Portable ZIPs are also available. The <code>TesseraTiling.Tessera</code> winget manifest is planned.</p>
+      </div>
+      <div class="code-wrap">
+        <pre><code>msiexec /i tessera-&lt;version&gt;-windows-&lt;arch&gt;.msi</code></pre>
+        <button type="button" class="copy-btn">Copy</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="block wrap" id="release-files" aria-labelledby="release-files-title">
+  <h2 class="big" id="release-files-title">Release files</h2>
+  <article class="method verify" id="verify">
+    <div class="what">
+      <h3>Verify release checksums</h3>
+      <p>Download <code>SHA256SUMS</code> and <code>SHA256SUMS.asc</code> alongside your artifacts. The signing key fingerprint is <code>77803815A01A47E2812A920D9AF97664B04FA2E3</code>.</p>
+    </div>
+    <div class="code-wrap">
+      <pre><code>curl -fsSLo tessera.gpg @BASE_URL@/tessera.gpg &amp;&amp;
   gpgv --keyring ./tessera.gpg SHA256SUMS.asc SHA256SUMS &amp;&amp;
   sha256sum -c --ignore-missing SHA256SUMS</code></pre>
-            <button type="button" class="copy-btn">Copy</button>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="shell foot">
-      <span>Tessera · Tessera EULA (free to use, not open source) · Automated via GitHub Actions</span>
-      <div class="foot-links">
-        <a href="./tessera.gpg">tessera.gpg</a>
-        <a href="./tessera.asc">tessera.asc</a>
-        <a href="./tessera.repo">tessera.repo</a>
-        <a href="https://tesseratiling.app/">tesseratiling.app</a>
-        <a href="https://github.com/tessera-tiling/pkg-tessera-tiling">Source repo</a>
-      </div>
+      <button type="button" class="copy-btn">Copy</button>
     </div>
-  </footer>
+  </article>
+  @RELEASE_FILES@
+</section>
 
-  <span class="sr-only" role="status" aria-live="polite" id="copy-status"></span>
-  <script>
-    const status = document.getElementById('copy-status');
-    for (const btn of document.querySelectorAll('.copy-btn')) {
-      btn.addEventListener('click', async () => {
-        const pre = btn.previousElementSibling;
-        const text = (pre?.textContent || '').trim();
-        try {
-          await navigator.clipboard.writeText(text);
-          btn.textContent = 'Copied';
-          if (status) status.textContent = 'Copied command to clipboard.';
-          setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
-        } catch {
-          btn.textContent = 'Copy failed';
-        }
-      });
-    }
-  </script>
+<section class="block wrap" id="indexed" aria-labelledby="indexed-title">
+  <h2 class="big" id="indexed-title">Indexed APT &amp; RPM packages</h2>
+  <p class="section-intro">Direct links to the <code>.deb</code> and <code>.rpm</code> files currently indexed in this repository (latest 3 releases).</p>
+  @INDEXED_PACKAGES@
+</section>
+</main>
+
+<footer>
+  <a class="fbrand" href="https://tesseratiling.app/"><img src="./assets/tessera.svg" alt="" width="32" height="32"><span>Tessera</span></a>
+  <span class="sign">A calmer workspace, one window at a time.</span>
+  <span class="legal">Tessera · Tessera EULA (free to use, not open source) · Automated via GitHub Actions</span>
+  <span class="foot-links">
+    <a href="./tessera.gpg">tessera.gpg</a>
+    <a href="./tessera.asc">tessera.asc</a>
+    <a href="./tessera.repo">tessera.repo</a>
+    <a href="https://tesseratiling.app/">tesseratiling.app</a>
+    <a href="https://github.com/tessera-tiling/pkg-tessera-tiling">Source repo</a>
+  </span>
+</footer>
+<span class="sr" role="status" aria-live="polite" id="copy-status"></span>
+
+<script>
+document.body.classList.replace('no-js', 'js');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* nav hairline, as on the homepage */
+const nav = document.querySelector('.nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), {passive: true});
+
+/* hero words settle into place, as on the homepage */
+const rand = (a, b) => a + Math.random() * (b - a);
+if (!RM && Element.prototype.animate) $$('.hero .w').forEach((w, i) => w.animate(
+  [{opacity: 0, transform: `translate(${rand(-60, 60)}px, ${rand(30, 100)}px) rotate(${rand(-6, 6)}deg)`}, {opacity: 1, transform: 'none'}],
+  {duration: 1000, delay: 100 + i * 60, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards'}));
+
+/* OS tabs: WAI-ARIA tabs pattern, manual roving tabindex, automatic activation */
+const tabs = $$('[role=tab]'), panels = $$('.os');
+const NAMES = {linux: 'Linux', macos: 'macOS', windows: 'Windows'};
+panels.forEach(p => { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'tab-' + p.dataset.os); p.tabIndex = 0; });
+function select(os, focus) {
+  tabs.forEach(t => { const on = t.id === 'tab-' + os; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+  panels.forEach(p => { const on = p.dataset.os === os; if (on && p.hidden) { p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); } p.hidden = !on; });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => { select(t.id.slice(4)); document.getElementById('detected').textContent = ''; });
+  t.addEventListener('keydown', e => {
+    const k = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[e.key];
+    if (k === undefined) return;
+    e.preventDefault();
+    select(tabs[(k + tabs.length) % tabs.length].id.slice(4), true);
+  });
+});
+document.querySelector('[role=tablist]').hidden = false;
+const ua = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent).toLowerCase();
+const guess = /mac|iphone|ipad/.test(ua) ? 'macos' : /win/.test(ua) ? 'windows' : 'linux';
+select(guess);
+document.getElementById('detected').textContent = `Showing ${NAMES[guess]}, the system your browser reports. The other systems are one tab away.`;
+/* a link or hash that points inside a hidden panel opens that panel first */
+function follow() {
+  const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const p = el && el.closest('.os');
+  if (p && p.hidden) { select(p.dataset.os); el.scrollIntoView(); }
+}
+addEventListener('hashchange', follow); follow();
+
+/* copy buttons: same behaviour as the current page */
+const status = document.getElementById('copy-status');
+$$('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
+  const text = (btn.previousElementSibling?.textContent || '').trim();
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = 'Copied'; btn.classList.add('done');
+    status.textContent = 'Copied command to clipboard.';
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600);
+  } catch {
+    /* no clipboard access: select the command so the visitor can copy it by hand */
+    getSelection().selectAllChildren(btn.previousElementSibling);
+    btn.textContent = 'Selected';
+    status.textContent = 'Clipboard unavailable. The command is selected; copy it with your keyboard.';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 2400);
+  }
+}));
+</script>
 </body>
 </html>

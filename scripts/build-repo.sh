@@ -125,6 +125,7 @@ if [[ -d "web/assets" ]]; then
   mkdir -p "$OUT_DIR/assets"
   cp -R web/assets/. "$OUT_DIR/assets/"
 fi
+cp web/og-card.png web/robots.txt web/sitemap.xml "$OUT_DIR/"
 
 python3 - "$OUT_DIR" "$BASE_URL" "$IN_DIR" <<'PY'
 import html
