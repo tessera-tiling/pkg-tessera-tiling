@@ -6,7 +6,11 @@
 <title>Tessera Packages · APT, RPM, Homebrew &amp; AUR Repositories</title>
 <meta name="description" content="Official package repositories and distribution channels for Tessera: GPG-signed APT and RPM repositories, Homebrew tap, AUR mirror, and direct release artifacts.">
 <link rel="canonical" href="https://pkg.tesseratiling.app/">
-<meta name="theme-color" content="#F3F5F6">
+<meta name="theme-color" content="#F3F5F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e151c" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<!-- before first paint: apply the theme stored by the toggle, so the page never flashes the wrong one -->
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tessera">
 <meta property="og:title" content="Tessera Packages · APT, RPM, Homebrew &amp; AUR Repositories">
@@ -34,23 +38,33 @@
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(./assets/fonts/ibm-plex-mono-400-latin.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(./assets/fonts/ibm-plex-mono-500-latin.woff2) format("woff2")}
 :root{
-  --paper:#F3F5F6; --paper-2:#E8ECEE; --ink:#1B2430; --graphite:#5A6472;
+  /* light-dark(<light>, <dark>): the system picks one; the nav toggle forces one through data-theme.
+     Dark values are the homepage's dark tokens (homepage/src/styles/tokens.css). */
+  color-scheme:light dark;
+  --paper:light-dark(#F3F5F6,#0e151c); --paper-2:light-dark(#E8ECEE,#1f2c38); --ink:light-dark(#1B2430,#e8eef4); --graphite:light-dark(#5A6472,#aebccb);
   --teal:#0E93A1; --orange:#E8590C; --pink:#E0457B; --green:#1F9D55;
-  --verdigris:#0c7e8a;
-  --celadon:color-mix(in srgb,var(--teal) 16%,#fff);
-  --hair:rgba(27,36,48,.14);
+  --verdigris:light-dark(#0c7e8a,#79cfd8);
+  --surface:light-dark(#fff,#17212b);
+  --on-accent:light-dark(#fff,#0e151c);
+  --link-hover:light-dark(#0a6b75,#b0e3e8);
+  --ok:light-dark(#17603a,#9be3b9); --mid:light-dark(#6b4a00,#f4d27a);
+  --code-bg:light-dark(#1B2430,#17212b);
+  --celadon:color-mix(in srgb,var(--teal) 16%,var(--surface));
+  --hair:light-dark(rgba(27,36,48,.14),#2e3e4d);
   --display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --head:"Instrument Serif", Georgia, serif;
   --mono:"IBM Plex Mono", ui-monospace, monospace;
 }
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:5rem}
 body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--display);font-optical-sizing:auto;font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration-color:var(--verdigris);text-decoration-thickness:1.5px;text-underline-offset:.2em}
-a:hover{color:#0a6b75}
+a:hover{color:var(--link-hover)}
 code{font-family:var(--mono);font-size:.88em}
 :focus-visible{outline:3px solid var(--verdigris);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:8px;z-index:100}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:.6rem 1rem;border-radius:8px;z-index:100}
 .skip:focus{left:8px}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
@@ -65,10 +79,15 @@ code{font-family:var(--mono);font-size:.88em}
 .nav ul a{text-decoration:none;color:var(--graphite)}
 .nav ul a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:.5rem;font:inherit;font-weight:600;font-size:.98rem;padding:.72rem 1.25rem;border-radius:999px;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.btn:hover{background:var(--verdigris);border-color:var(--verdigris);color:#fff}
+.btn:hover{background:var(--verdigris);border-color:var(--verdigris);color:var(--on-accent)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .btn.sm{padding:.45rem .95rem;font-size:.9rem}
+.theme-toggle{display:none;place-items:center;min-width:2.75rem;min-height:2.75rem;margin-left:-1.2rem;padding:0;border:0;border-radius:12px;background:none;color:var(--graphite);cursor:pointer}
+.js .theme-toggle{display:inline-grid}
+.theme-toggle:hover{background:var(--paper-2);color:var(--ink)}
+.theme-toggle g{display:none}
+:root:not([data-theme]) .theme-toggle .system,:root[data-theme=light] .theme-toggle .light,:root[data-theme=dark] .theme-toggle .dark{display:inline}
 @media (max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}}
 
 .wrap{max-width:1500px;margin:0 auto;padding-inline:clamp(1.2rem,6vw,6rem)}
@@ -77,8 +96,8 @@ code{font-family:var(--mono);font-size:.88em}
 .hero{padding-top:clamp(7.5rem,18vh,11rem);padding-bottom:clamp(3rem,8vh,5rem)}
 .eyebrow{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 1.6rem;font-size:.92rem;font-weight:600;color:var(--graphite)}
 .eyebrow::before{content:"";width:.6rem;height:.6rem;border-radius:2px;background:var(--graphite)}
-.eyebrow.ok{color:#17603a}.eyebrow.ok::before{background:var(--green)}
-.eyebrow.mid{color:#6b4a00}.eyebrow.mid::before{background:var(--orange)}
+.eyebrow.ok{color:var(--ok)}.eyebrow.ok::before{background:var(--green)}
+.eyebrow.mid{color:var(--mid)}.eyebrow.mid::before{background:var(--orange)}
 .hero h1{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(2.9rem,8.4vw,8.4rem);line-height:.92;letter-spacing:-.025em}
 .hero h1 .l2{display:block;font-style:italic;color:var(--graphite);letter-spacing:-.02em}
 .hero h1 .w{display:inline-block;will-change:transform}
@@ -92,7 +111,7 @@ section.block{padding-block:clamp(3.5rem,9vh,6.5rem)}
 .section-intro{color:var(--graphite);max-width:62ch;margin:0 0 2rem;font-size:1.08rem;text-wrap:pretty}
 
 /* OS tabs (WAI-ARIA tabs; without JS the tablist stays hidden and every panel shows) */
-.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:2.2rem 0 .8rem;padding:.3rem;border:1px solid var(--hair);border-radius:999px;width:max-content;max-width:100%;background:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:2.2rem 0 .8rem;padding:.3rem;border:1px solid var(--hair);border-radius:999px;width:max-content;max-width:100%;background:var(--surface)}
 .tabs[hidden]{display:none}
 .tab{font:inherit;font-weight:600;font-size:1rem;border:0;background:none;color:var(--graphite);padding:.6rem 1.2rem;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:.55rem;transition:background .25s,color .25s}
 .tab::before{content:"";width:.6rem;height:.6rem;border-radius:2px;background:var(--c)}
@@ -127,10 +146,10 @@ section.block{padding-block:clamp(3.5rem,9vh,6.5rem)}
 
 /* commands */
 .code-wrap{position:relative;align-self:start;min-width:0}
-pre{margin:0;padding:1.1rem 5.2rem 1.1rem 1.2rem;border-radius:12px;background:var(--ink);color:#E6ECF1;font:400 .88rem/1.65 var(--mono);overflow-x:auto;tab-size:2}
+pre{margin:0;padding:1.1rem 5.2rem 1.1rem 1.2rem;border-radius:12px;background:var(--code-bg);color:#E6ECF1;border:1px solid var(--hair);font:400 .88rem/1.65 var(--mono);overflow-x:auto;tab-size:2}
 pre code{font-size:inherit}
 .copy-btn{position:absolute;top:.55rem;right:.55rem;font:600 .82rem/1 var(--display);padding:.55rem .85rem;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
-.copy-btn:hover{background:var(--verdigris);border-color:var(--verdigris)}
+.copy-btn:hover{background:var(--verdigris);border-color:var(--verdigris);color:var(--on-accent)}
 .copy-btn.done{background:var(--green);border-color:var(--green);color:#fff;background:#17603a}
 .no-js .copy-btn{display:none}
 .no-js pre{padding:1.1rem 1.2rem}
@@ -182,6 +201,13 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
     <li><a href="https://github.com/tessera-tiling/tessera-tiling">GitHub</a></li>
   </ul>
   <a class="btn sm" href="./tessera.gpg">Public GPG key</a>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme: System" title="Theme: System">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <g class="system"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></g>
+      <g class="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+      <g class="dark"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5Z"/></g>
+    </svg>
+  </button>
 </nav>
 
 <main id="main">
@@ -376,6 +402,19 @@ makepkg -si</code></pre>
 
 <script>
 document.body.classList.replace('no-js', 'js');
+
+/* theme toggle (same as the homepage): system -> the other scheme -> the system's scheme -> system */
+const root = document.documentElement, toggle = document.querySelector('[data-theme-toggle]');
+const NAMES_THEME = {system: 'System', light: 'Light', dark: 'Dark'};
+const showTheme = () => { const t = 'Theme: ' + NAMES_THEME[root.dataset.theme || 'system']; toggle.setAttribute('aria-label', t); toggle.title = t; };
+showTheme();
+toggle.addEventListener('click', () => {
+  const order = matchMedia('(prefers-color-scheme: dark)').matches ? ['system', 'light', 'dark'] : ['system', 'dark', 'light'];
+  const next = order[(order.indexOf(root.dataset.theme || 'system') + 1) % 3];
+  if (next === 'system') delete root.dataset.theme; else root.dataset.theme = next;
+  try { next === 'system' ? localStorage.removeItem('theme') : localStorage.setItem('theme', next); } catch {}
+  showTheme();
+});
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = s => [...document.querySelectorAll(s)];
 
