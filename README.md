@@ -1,6 +1,6 @@
 # Tessera Package Portal & Repositories (`pkg.tesseratiling.app`)
 
-> **Repositories.** Release assets are read from the public releases-only repository `tessera-tiling/tessera-tiling`. The source repository is private (`tessera-tiling-src`); nothing here needs access to it.
+> **Repositories.** Release assets are read from the public repository `tessera-tiling/tessera-tiling`, which also holds the open-core source; the Pro source is private (`tessera-tiling-pro`), and nothing here needs access to it.
 
 Download portal and GPG-signed static **APT** (`.deb`) and **RPM** (`.rpm`) repositories for [**Tessera**](https://tesseratiling.app/), synchronized automatically from published releases of [`tessera-tiling/tessera-tiling`](https://github.com/tessera-tiling/tessera-tiling).
 
