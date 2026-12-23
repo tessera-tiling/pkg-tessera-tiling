@@ -8,7 +8,9 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -93,6 +95,41 @@ def download_file(url: str, dest: Path) -> None:
             if not chunk:
                 break
             out.write(chunk)
+
+
+def verify_license(path: Path) -> None:
+    root = Path(__file__).resolve().parents[1]
+    build = (root / "scripts/build-repo.sh").read_text()
+    site = (root / "web/index.html").read_text()
+    label = "Tessera Packages (LicenseRef-Tessera-EULA)"
+    if (f'Release::Description="{label}"' not in build
+            or f"name={label}" not in build.splitlines()
+            or '<a href="https://tesseratiling.app/license/">Tessera End User License Agreement</a> (LicenseRef-Tessera-EULA)' not in site):
+        raise ValueError("Unexpected package license declaration")
+
+    if path.suffix == ".deb":
+        package = path.name.split("_", 1)[0]
+        with tempfile.TemporaryFile() as payload:
+            subprocess.run(["bsdtar", "-xOf", path, "data.tar.*"], stdout=payload, check=True)
+
+            def member(name: str) -> bytes:
+                payload.seek(0)
+                return subprocess.check_output(["bsdtar", "-xOf", "-", name], stdin=payload)
+
+            if b"License: LicenseRef-Tessera-EULA" not in member(f"./usr/share/doc/{package}/copyright").splitlines():
+                raise ValueError(f"{path.name}: License field disagrees with repository metadata")
+            if package != "tessera":
+                return  # It requires the tessera package of its version, which carries the file.
+            data = member("./usr/share/licenses/tessera/LICENSE")
+    else:
+        header = subprocess.check_output(["rpm", "-qp", "--qf", "%{LICENSE}", path], text=True)
+        if header != "LicenseRef-Tessera-EULA":
+            raise ValueError(f"{path.name}: License field disagrees with repository metadata")
+        if path.name.startswith("tessera-ui-"):
+            return  # It requires the tessera package of its version, which carries the file.
+        data = subprocess.check_output(["bsdtar", "-xOf", path, "./usr/share/licenses/tessera/LICENSE"])
+    if data.splitlines()[:1] != [b"TESSERA END USER LICENSE AGREEMENT (LicenseRef-Tessera-EULA)"]:
+        raise ValueError(f"{path.name}: license file disagrees with repository metadata")
 
 
 def run_selftest() -> None:
@@ -209,6 +246,7 @@ def main() -> int:
             download_file(url, dest)
             if name in sums:
                 verify_sha256(dest, sums[name])
+            verify_license(dest)
             count += 1
 
     print(f"fetch-releases: processed {count} package asset(s) from {len(selected)} release(s)")

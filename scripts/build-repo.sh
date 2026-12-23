@@ -69,6 +69,7 @@ fi
   apt-ftparchive \
     -o APT::FTPArchive::Release::Origin="Tessera" \
     -o APT::FTPArchive::Release::Label="Tessera" \
+    -o APT::FTPArchive::Release::Description="Tessera Packages (LicenseRef-Tessera-EULA)" \
     -o APT::FTPArchive::Release::Suite="stable" \
     -o APT::FTPArchive::Release::Codename="stable" \
     -o APT::FTPArchive::Release::Architectures="amd64 arm64" \
@@ -113,7 +114,7 @@ done
 
 cat > "$OUT_DIR/tessera.repo" <<EOF
 [tessera]
-name=Tessera Packages
+name=Tessera Packages (LicenseRef-Tessera-EULA)
 baseurl=${BASE_URL}/rpm/\$basearch/
 enabled=1
 gpgcheck=1
