@@ -1,6 +1,6 @@
 # Tessera Package Portal & Repositories (`pkg.tesseratiling.app`)
 
-> **Repositories.** Release assets are read from the public repository `tessera-tiling/tessera-tiling`, which also holds the open-core source; the Pro source is private (`tessera-tiling-pro`), and nothing here needs access to it.
+> **Repositories.** Release assets are read from the public repository `tessera-tiling/tessera-tiling`, which also holds the source: the core, and Tessera Pro in `crates/tessera-pro/`. Nothing here needs access to another repository.
 
 Download portal and GPG-signed static **APT** (`.deb`) and **RPM** (`.rpm`) repositories for [**Tessera**](https://tesseratiling.app/), synchronized automatically from published releases of [`tessera-tiling/tessera-tiling`](https://github.com/tessera-tiling/tessera-tiling).
 
@@ -36,6 +36,12 @@ Replace `tessera-ui-gtk` with `tessera-ui-qt` (KDE Plasma) if needed. On KDE Pla
 - **Arch Linux (AUR):** Publication is pending. Use the portable Linux tarball.
 - **macOS (Homebrew):** Publication is pending. Use the macOS DMG.
 - **Windows / Direct artifacts:** [GitHub Releases](https://github.com/tessera-tiling/tessera-tiling/releases)
+
+## License
+
+The packages are the official build of Tessera. It is under the [Tessera End User License Agreement](https://tesseratiling.app/license/) (`LicenseRef-Tessera-EULA`), because it also holds Tessera Pro. The core of Tessera is free software under `GPL-3.0-or-later`; its source is at [`tessera-tiling/tessera-tiling`](https://github.com/tessera-tiling/tessera-tiling).
+
+The [`LICENSE`](LICENSE) file of this repository is the GPL. It covers the scripts and the site, not the installed program.
 
 ## Signing key
 
