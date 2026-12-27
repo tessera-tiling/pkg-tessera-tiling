@@ -199,6 +199,10 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 }
 @media (max-width:420px){.cta .btn{flex:1 1 100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(max-width:540px){
+  .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:1.25rem}
+  .tab{min-height:44px;padding-inline:.25rem}
+}
 </style>
 </head>
 <body class="no-js">
@@ -228,14 +232,6 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 <header class="hero wrap">
   @STATUS_BADGE@
   <h1>Install Tessera</h1>
-  <div class="quick-install">
-    <strong>Linux &amp; macOS</strong>
-    <div class="code-wrap">
-      <pre><code>curl -fsSL https://tesseratiling.app/install | sh</code></pre>
-      <button type="button" class="copy-btn">Copy</button>
-    </div>
-    <p>Review the detected packages before confirming. <a href="https://tesseratiling.app/install">Inspect the script</a></p>
-  </div>
   <div class="links">
     <a href="#release-files">Release files</a>
     <a href="#indexed">APT &amp; RPM index</a>
@@ -244,12 +240,21 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 </header>
 
 <section class="block wrap" id="repositories" aria-label="Installation methods">
-  <div class="tabs" role="tablist" aria-label="Operating system" hidden>
+  <div class="tabs" role="tablist" aria-label="Installation method" hidden>
+    <button type="button" class="tab" role="tab" id="tab-universal" aria-controls="os-universal" aria-selected="false" tabindex="-1" style="--c:var(--green)">Universal</button>
     <button type="button" class="tab" role="tab" id="tab-linux" aria-controls="os-linux" aria-selected="true" style="--c:var(--teal)">Linux</button>
     <button type="button" class="tab" role="tab" id="tab-macos" aria-controls="os-macos" aria-selected="false" tabindex="-1" style="--c:var(--pink)">macOS</button>
     <button type="button" class="tab" role="tab" id="tab-windows" aria-controls="os-windows" aria-selected="false" tabindex="-1" style="--c:var(--orange)">Windows</button>
   </div>
 
+  <div class="os quick-install" id="os-universal" data-os="universal">
+    <h3>Universal · Linux &amp; macOS</h3>
+    <div class="code-wrap">
+      <pre><code>curl -fsSL https://tesseratiling.app/install | sh</code></pre>
+      <button type="button" class="copy-btn">Copy</button>
+    </div>
+    <p>Review the detected packages before confirming. <a href="https://tesseratiling.app/install">Inspect the script</a></p>
+  </div>
   <div class="os" id="os-linux" data-os="linux">
     <h3 class="os-title">Linux</h3>
 
