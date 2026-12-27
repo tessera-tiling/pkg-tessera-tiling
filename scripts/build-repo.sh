@@ -228,10 +228,13 @@ if manifest_path.is_file():
                 f'<td>{html.escape(human_size(a.get("size")))}</td></tr>'
                 for a in items
             )
+            count = "1 file" if len(items) == 1 else f"{len(items)} files"
+            anchor = f' id="files-{group.lower()}"' if group in ("Windows", "macOS") else ""
             parts.append(
-                f'<h3>{html.escape(group)}</h3><div class="table-wrap"><table>'
+                f'<details class="file-group"{anchor}><summary><h3>{html.escape(group)}</h3>'
+                f'<span class="badge">{count}</span></summary><div class="table-wrap"><table>'
                 '<thead><tr><th>File</th><th>Size</th></tr></thead>'
-                f'<tbody>\n{body}\n        </tbody></table></div>'
+                f'<tbody>\n{body}\n        </tbody></table></div></details>'
             )
         release_files_html = "\n".join(parts)
 

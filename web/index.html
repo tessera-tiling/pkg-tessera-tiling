@@ -70,7 +70,6 @@ code{font-family:var(--mono);font-size:.88em}
 
 /* nav (same as the homepage) */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:2rem;padding:.9rem clamp(1.2rem,4vw,3rem);background:color-mix(in srgb,var(--paper) 78%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
-.nav.scrolled{border-bottom-color:var(--hair)}
 .brand{display:flex;align-items:center;gap:.5rem;font-weight:650;font-size:1.15rem;text-decoration:none;letter-spacing:-.02em}
 .brand:hover{color:inherit}
 .brand small{font-weight:400;color:var(--graphite);font-size:1rem}
@@ -80,8 +79,6 @@ code{font-family:var(--mono);font-size:.88em}
 .nav ul a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:.5rem;font:inherit;font-weight:600;font-size:.98rem;padding:.72rem 1.25rem;border-radius:999px;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .btn:hover{background:var(--verdigris);border-color:var(--verdigris);color:var(--on-accent)}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .btn.sm{padding:.45rem .95rem;font-size:.9rem}
 .theme-toggle{display:none;place-items:center;min-width:2.75rem;min-height:2.75rem;margin-left:-1.2rem;padding:0;border:0;border-radius:12px;background:none;color:var(--graphite);cursor:pointer}
 .js .theme-toggle{display:inline-grid}
@@ -90,19 +87,27 @@ code{font-family:var(--mono);font-size:.88em}
 :root:not([data-theme]) .theme-toggle .system,:root[data-theme=light] .theme-toggle .light,:root[data-theme=dark] .theme-toggle .dark{display:inline}
 @media (max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}}
 
-.wrap{max-width:1500px;margin:0 auto;padding-inline:clamp(1.2rem,6vw,6rem)}
+.wrap,footer{max-width:1440px;margin:0 auto;padding-inline:clamp(1.2rem,3vw,2rem)}
+.nav{padding:.5rem max(clamp(1.2rem,3vw,2rem),calc((100% - 1376px)/2));border-bottom-color:var(--hair)}
+.setup{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,5rem);padding-top:clamp(7rem,12vh,9rem)}
+.hero .links a{display:inline-flex;align-items:center;min-height:44px}
+.hero .links{row-gap:0}
+.divider{margin-block:clamp(2.5rem,6vh,5rem);color:var(--graphite)}
+.divider svg{display:block;width:100%;height:clamp(1.5rem,3vw,2.5rem);opacity:.6}
+@media(max-width:960px){.setup{grid-template-columns:minmax(0,1fr);gap:1.4rem;padding-top:6rem}}
 
 /* hero */
-.hero{padding-top:7rem}
-.quick-install{max-width:40rem;margin:1.5rem 0}
+
+.quick-install{margin:0 0 1.5rem}
 .quick-install pre{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:.5rem}
 .quick-install p{font-size:.92rem;margin:.6rem 0;color:var(--graphite)}
 .eyebrow{display:block;margin-bottom:.6rem;color:var(--graphite);font:500 .82rem/1.4 var(--mono)}
 @media(max-width:520px){
-  .nav{gap:.75rem;padding:.75rem 1rem}
+  .nav{gap:.5rem;padding:.5rem 1rem}
+  .theme-toggle{margin-left:0}
   .brand small{display:none}
-  .nav .btn{white-space:nowrap;padding:.5rem .7rem}
-  .hero{padding-top:5.5rem}
+  .nav .btn{white-space:nowrap;padding:.5rem .7rem;min-height:44px}
+
   .hero .links{font-size:.87rem;gap:.5rem .8rem}
 }
 .hero h1{margin:0 0 1rem;font:400 clamp(2.8rem,6vw,5.6rem)/1 var(--head);letter-spacing:-.025em}
@@ -113,26 +118,39 @@ details.method{display:block;padding:0;border-color:var(--hair)}
 .method summary::after{content:"+";font-size:1.5rem}
 .method[open] summary::after{content:"−"}
 .method summary:hover h3{color:var(--teal)}
-.method .instructions{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem 2rem;padding-bottom:1.5rem}
-@media(max-width:800px){.method .instructions{grid-template-columns:minmax(0,1fr)}}
+.method .instructions,#repositories article.method{display:flex;flex-direction:column;gap:1rem;padding-bottom:1.5rem}
+#repositories article .code-wrap{order:-1;width:100%}
+#repositories .code-wrap{width:100%}
+#repositories article.method{padding-top:1.15rem;border-color:var(--hair)}
+#repositories .method .what{display:contents}
+#repositories article h3{order:-2}
+#repositories .method h3,.quick-install h3,.file-group h3,.verify h3{margin:0;font:600 1.12rem/1.4 var(--display);letter-spacing:normal}
+#repositories .method h3::before{display:none}
+#repositories .method h3{gap:.25rem 1rem}
+#repositories .os h4{margin-top:2rem}
+#repositories .method summary:hover h3{color:var(--link-hover)}
+#repositories .tabs{width:100%}
+#repositories .tab{flex:1;justify-content:center;min-height:44px;padding-inline:.35rem}
+#repositories .card-note{background:var(--surface);border-left:3px solid var(--pink);border-radius:0 .6rem .6rem 0}
+#repositories .quick-install pre{margin-top:1rem}
 
-.lede{max-width:52ch;font-size:clamp(1.1rem,1.5vw,1.3rem);color:var(--graphite);margin:2rem 0 1.8rem;line-height:1.55;text-wrap:pretty}
-.lede strong{color:var(--ink);font-weight:600}
-.cta{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+
+.lede{max-width:52ch;font-size:clamp(1.1rem,1.5vw,1.3rem);color:var(--graphite);margin:1rem 0;line-height:1.55;text-wrap:pretty}
 
 /* sections */
-section.block{padding-block:clamp(3.5rem,9vh,6.5rem)}
+section.block{padding-bottom:clamp(3rem,6vh,5rem)}
+.block .big{font-size:clamp(2.3rem,4vw,4rem);max-width:none}
 .big{text-wrap:balance;margin:0 0 1rem;font-family:var(--head);font-weight:400;font-size:clamp(2.6rem,6vw,5.6rem);line-height:1;letter-spacing:-.02em;max-width:16ch}
 .section-intro{color:var(--graphite);max-width:62ch;margin:0 0 2rem;font-size:1.08rem;text-wrap:pretty}
 
 /* OS tabs (WAI-ARIA tabs; without JS the tablist stays hidden and every panel shows) */
-.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:2.2rem 0 .8rem;padding:.3rem;border:1px solid var(--hair);border-radius:999px;width:max-content;max-width:100%;background:var(--surface)}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.5rem;padding:.3rem;border:1px solid var(--hair);border-radius:999px;width:max-content;max-width:100%;background:var(--surface)}
 .tabs[hidden]{display:none}
 .tab{font:inherit;font-weight:600;font-size:1rem;border:0;background:none;color:var(--graphite);padding:.6rem 1.2rem;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:.55rem;transition:background .25s,color .25s}
 .tab::before{content:"";width:.6rem;height:.6rem;border-radius:2px;background:var(--c)}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
-.os{--c:var(--teal);padding-top:1.5rem}
+.os{--c:var(--teal)}
 .os[data-os=macos]{--c:var(--pink)}.os[data-os=windows]{--c:var(--orange)}
 .os-title{margin:2.4rem 0 .4rem;font-family:var(--head);font-weight:400;font-size:clamp(2rem,3.4vw,3rem);letter-spacing:-.02em;line-height:1}
 .js .os-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;margin:0}
@@ -168,8 +186,20 @@ pre code{font-size:inherit}
 .no-js .copy-btn{display:none}
 .no-js pre{padding:1.1rem 1.2rem}
 
-/* generated tables (build-repo.sh markup, unchanged) */
-#release-files h3{margin:2.8rem 0 .8rem;font-family:var(--head);font-weight:400;font-size:clamp(1.6rem,2.4vw,2.2rem);letter-spacing:-.015em}
+/* Download groups and package search */
+.file-group{border-top:1px solid var(--hair)}
+.file-group summary{cursor:pointer;display:flex;align-items:center;gap:1rem;padding-block:1rem}
+.file-group summary::-webkit-details-marker{display:none}
+.file-group summary::after{content:"+";font-size:1.4rem}
+.file-group[open] summary::after{content:"−"}
+.file-group summary:hover{color:var(--link-hover)}
+.file-group .badge{margin-left:auto}
+.filters:not([hidden]){display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.filters :is(input,select,button){min-height:44px;padding:.6rem .9rem;font:inherit;font-size:1rem;border:1px solid var(--hair);background:var(--surface);color:var(--ink);border-radius:.65rem}
+.filters input{flex:1 1 16rem;min-width:0}
+.filters button,.filters select{cursor:pointer}
+.filters button:hover{border-color:var(--verdigris)}
+.filters output{color:var(--graphite);font-size:.95rem}
 .table-wrap{overflow-x:auto;border-top:1.5px solid var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{text-align:left;vertical-align:top;padding:.8rem 1.2rem .8rem 0;border-bottom:1px solid var(--hair)}
@@ -183,9 +213,26 @@ td a:hover code{border-color:var(--verdigris)}
 tbody tr{transition:background .2s}
 tbody tr:hover{background:linear-gradient(90deg,var(--celadon),transparent 90%)}
 #indexed td:nth-child(2){font-family:var(--mono);font-size:.86rem;white-space:nowrap}
-.verify{margin-top:2rem}
+.verify{margin-top:2rem;overflow-wrap:anywhere}
+.verify .code-wrap{width:100%}
+.code-wrap pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.copy-btn{min-height:44px;top:.45rem}
+@media(max-width:600px){
+  .filters:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:.5rem}
+  .filters input{grid-column:1/-1}
+  .filters select{min-width:0;padding-inline:.35rem;font-size:.9rem}
+  .filters output{justify-self:end;font-size:.86rem}
+  #indexed :is(thead,tbody,tr){display:block}
+  #indexed thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #indexed tr:not([hidden]){display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;padding:.85rem 0;border-bottom:1px solid var(--hair)}
+  #indexed tr[hidden]{display:none}
+  #indexed td{padding:0;border:none;font-size:.9rem}
+  #indexed td:last-child{grid-column:1/-1;color:var(--ink)}
+  #indexed td a{display:block;padding-block:.35rem}
+  #release-files td{padding-right:.5rem}
+}
 
-footer{max-width:1500px;margin:0 auto;padding:3rem clamp(1.2rem,6vw,6rem) 4rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:baseline;color:var(--graphite);font-size:.95rem;border-top:1px solid var(--hair)}
+footer{padding-block:3rem 4rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:baseline;color:var(--graphite);font-size:.95rem;border-top:1px solid var(--hair)}
 footer .fbrand{display:flex;align-items:center;gap:.5rem;font-weight:650;color:var(--ink);text-decoration:none;font-size:1.15rem;letter-spacing:-.02em;width:100%;margin-bottom:.4rem}
 footer .sign{font-size:clamp(1.4rem,2.4vw,2rem);color:var(--ink);font-family:var(--head);letter-spacing:-.01em;margin-right:auto;width:100%}
 footer .legal{margin-right:auto}
@@ -193,13 +240,15 @@ footer .foot-links{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem}
 footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 
 @media (max-width:900px){
-  .method{grid-template-columns:1fr}
+  .method{grid-template-columns:minmax(0,1fr)}
   .tabs{width:100%}.tab{flex:1;justify-content:center;padding-inline:.6rem}
-  pre{padding:3.3rem 1.2rem 1.1rem}
+  .js .code-wrap{display:flex;align-items:flex-start;background:var(--code-bg);border:1px solid var(--hair);border-radius:12px;gap:.4rem;padding:.55rem}
+  .js .code-wrap pre,.js #repositories .code-wrap pre{flex:1;min-width:0;font-size:.8rem;border:0;padding:.3rem;margin:0}
+  .js .copy-btn{position:static;flex:none;min-width:44px;font-size:.8rem;padding-inline:.6rem}
+  .method .what,.card-note{overflow-wrap:anywhere}
 }
-@media (max-width:420px){.cta .btn{flex:1 1 100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-@media(max-width:540px){
+@media(max-width:540px), (min-width:961px) and (max-width:1050px){
   .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:1.25rem}
   .tab{min-height:44px;padding-inline:.25rem}
 }
@@ -214,7 +263,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   </a>
   <ul>
     <li><a href="https://tesseratiling.app/">Website</a></li>
-    <li><a href="#repositories">Downloads</a></li>
+    <li><a href="#release-files">Downloads</a></li>
     <li><a href="https://tesseratiling.app/en/docs/install/">Install guide</a></li>
     <li><a href="https://github.com/tessera-tiling/tessera-tiling">GitHub</a></li>
   </ul>
@@ -229,9 +278,11 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 </nav>
 
 <main id="main">
-<header class="hero wrap">
+<div class="wrap setup">
+<header class="hero">
   @STATUS_BADGE@
   <h1>Install Tessera</h1>
+  <p class="lede">Choose your system for installation instructions. On Linux and macOS, Universal can detect the packages you need.</p>
   <div class="links">
     <a href="#release-files">Release files</a>
     <a href="#indexed">APT &amp; RPM index</a>
@@ -239,7 +290,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   </div>
 </header>
 
-<section class="block wrap" id="repositories" aria-label="Installation methods">
+<section id="repositories" aria-labelledby="methods-title">
+  <h2 class="sr" id="methods-title">Installation methods</h2>
   <div class="tabs" role="tablist" aria-label="Installation method" hidden>
     <button type="button" class="tab" role="tab" id="tab-universal" aria-controls="os-universal" aria-selected="false" tabindex="-1" style="--c:var(--green)">Universal</button>
     <button type="button" class="tab" role="tab" id="tab-linux" aria-controls="os-linux" aria-selected="true" style="--c:var(--teal)">Linux</button>
@@ -248,7 +300,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   </div>
 
   <div class="os quick-install" id="os-universal" data-os="universal">
-    <h3>Universal · Linux &amp; macOS</h3>
+    <h3>Linux &amp; macOS</h3>
     <div class="code-wrap">
       <pre><code>curl -fsSL https://pkg.tesseratiling.app/install | sh</code></pre>
       <button type="button" class="copy-btn">Copy</button>
@@ -358,13 +410,13 @@ makepkg -si</code></pre>
     <h3 class="os-title">macOS</h3>
     <article class="method" id="repo-homebrew">
       <div class="what">
-        <h3>macOS (Homebrew Tap) <span class="badge">arm64 universal</span></h3>
-        <p>Official cask tap at <a href="https://github.com/tessera-tiling/homebrew-tessera-tiling"><code>tessera-tiling/homebrew-tessera-tiling</code></a>.</p>
+        <h3>Homebrew <span class="badge">Universal DMG</span></h3>
+        <p>Official tap · <a href="https://github.com/tessera-tiling/homebrew-tessera-tiling"><code>tessera-tiling/homebrew-tessera-tiling</code></a>.</p>
         <div class="card-note">
           Signed with a Developer ID and notarized by Apple. After the installation, give Tessera its permission in <strong>System Settings &gt; Privacy &amp; Security</strong>.
           <a href="https://tesseratiling.app/en/docs/profile-macos/">macOS guide</a>.
         </div>
-        <p class="links"><a href="#release-files">The .dmg and .zip are under Release files</a></p>
+        <p class="links"><a href="#files-macos">Download DMG or ZIP</a></p>
       </div>
       <div class="code-wrap">
         <pre><code>brew install --cask tessera-tiling/tessera-tiling/tessera</code></pre>
@@ -376,7 +428,7 @@ makepkg -si</code></pre>
   <div class="os" id="os-windows" data-os="windows">
     <h3 class="os-title">Windows</h3>
     <div class="quick-install">
-      <strong>Windows 11 · PowerShell</strong>
+      <h3>Windows 11 · PowerShell</h3>
       <div class="code-wrap">
         <pre><code>irm https://pkg.tesseratiling.app/install.ps1 | iex</code></pre>
         <button type="button" class="copy-btn">Copy</button>
@@ -385,8 +437,8 @@ makepkg -si</code></pre>
     </div>
     <article class="method">
       <div class="what">
-        <h3>Windows 11 (.msi &amp; .zip / winget)</h3>
-        <p>Download the MSI from <a href="#release-files">Release files</a>. Replace <code>&lt;version&gt;</code> with the release version and <code>&lt;arch&gt;</code> with <code>x86_64</code> (x64) or <code>aarch64</code> (Arm64). Portable ZIPs are also available. The <code>TesseraTiling.Tessera</code> winget manifest is planned.</p>
+        <h3>Manual installation</h3>
+        <p>Download the MSI from <a href="#files-windows">Release files</a>. Replace <code>&lt;version&gt;</code> with the release version and <code>&lt;arch&gt;</code> with <code>x86_64</code> (x64) or <code>aarch64</code> (Arm64). Portable ZIPs are also available.</p>
       </div>
       <div class="code-wrap">
         <pre><code>msiexec /i tessera-&lt;version&gt;-windows-&lt;arch&gt;.msi</code></pre>
@@ -396,8 +448,11 @@ makepkg -si</code></pre>
   </div>
 </section>
 
+</div>
+<div class="wrap divider" aria-hidden="true"><svg viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="M0 20 Q125 -8 250 20 T500 20 T750 20 T1000 20" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/></svg></div>
 <section class="block wrap" id="release-files" aria-labelledby="release-files-title">
   <h2 class="big" id="release-files-title">Release files</h2>
+  @RELEASE_FILES@
   <article class="method verify" id="verify">
     <div class="what">
       <h3>Verify release checksums</h3>
@@ -410,12 +465,18 @@ makepkg -si</code></pre>
       <button type="button" class="copy-btn">Copy</button>
     </div>
   </article>
-  @RELEASE_FILES@
 </section>
 
 <section class="block wrap" id="indexed" aria-labelledby="indexed-title">
-  <h2 class="big" id="indexed-title">Indexed APT &amp; RPM packages</h2>
-  <p class="section-intro">Direct links to the <code>.deb</code> and <code>.rpm</code> files currently indexed in this repository (latest 3 releases).</p>
+  <h2 class="big" id="indexed-title">APT &amp; RPM index</h2>
+  <p class="section-intro">Browse Linux packages from the last three releases.</p>
+  <form class="filters" hidden role="search" aria-label="Package index">
+    <input type="search" placeholder="Search packages or versions" aria-label="Package name or version">
+    <select aria-label="Package format"><option value="">All formats</option></select>
+    <select aria-label="Architecture"><option value="">All architectures</option></select>
+    <button type="reset">Clear</button>
+    <output aria-live="polite"></output>
+  </form>
   @INDEXED_PACKAGES@
 </section>
 </main>
@@ -451,9 +512,44 @@ toggle.addEventListener('click', () => {
 });
 const $$ = s => [...document.querySelectorAll(s)];
 
-/* nav hairline, as on the homepage */
-const nav = document.querySelector('.nav');
-addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), {passive: true});
+// Draw a new smooth separator once per page load.
+const wave = ['M0 20'];
+let y = 20;
+for (let i = 1; i <= 8; i++) {
+  const end = i === 8 ? 20 : 20 + (i % 2 ? -1 : 1) * (6 + Math.random() * 11);
+  const mid = i * 125 - 62.5;
+  wave.push(`C${mid} ${y} ${mid} ${end} ${i * 125} ${end}`);
+  y = end;
+}
+document.querySelector('.divider path').setAttribute('d', wave.join(' '));
+
+const rows = $$('#indexed tbody tr');
+if (rows.length) {
+  const form = document.querySelector('.filters');
+  const [format, arch] = form.querySelectorAll('select');
+  [format, arch].forEach((menu, index) => {
+    const options = new Set(rows.map(row => row.cells[index].textContent.trim()));
+    for (const value of options) menu.add(new Option(value, value));
+  });
+  function filter() {
+    const term = form.querySelector('input').value.trim().toLowerCase();
+    let count = 0;
+    for (const row of rows) {
+      const [kind, cpu, file] = row.cells;
+      row.hidden = (format.value && kind.textContent.trim() !== format.value)
+        || (arch.value && cpu.textContent.trim() !== arch.value)
+        || !file.textContent.toLowerCase().includes(term);
+      if (!row.hidden) count++;
+    }
+    form.querySelector('output').textContent = count ? `${count} of ${rows.length} packages` : 'No matching packages';
+  }
+  form.hidden = false;
+  form.addEventListener('input', filter);
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('reset', () => requestAnimationFrame(filter));
+  filter();
+}
+
 
 /* OS tabs: WAI-ARIA tabs pattern, manual roving tabindex, automatic activation */
 const tabs = $$('[role=tab]'), panels = $$('.os');
@@ -477,12 +573,23 @@ const guess = /mac|iphone|ipad/.test(ua) ? 'macos' : /win/.test(ua) ? 'windows' 
 select(guess);
 /* a link or hash that points inside a hidden panel opens that panel first */
 function follow() {
-  const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (el instanceof HTMLDetailsElement) el.open = true;
+  const id = location.hash.slice(1);
+  const el = document.getElementById(id) || (['files-macos','files-windows'].includes(id) && document.getElementById('release-files'));
+  if (el && el.id !== id) el.scrollIntoView();
+  if (el instanceof HTMLDetailsElement) {
+    el.open = true;
+    el.scrollIntoView();
+  }
   const p = el && el.closest('.os');
   if (p && p.hidden) { select(p.dataset.os); el.scrollIntoView(); }
 }
-addEventListener('hashchange', follow); follow();
+addEventListener('hashchange', follow);
+// Reopen a collapsed group even if the URL already contains its fragment.
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && link.hash === location.hash) follow();
+});
+follow();
 
 /* copy buttons: same behaviour as the current page */
 const status = document.getElementById('copy-status');
