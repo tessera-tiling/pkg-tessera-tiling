@@ -146,7 +146,7 @@ for arch in ("x86_64", "aarch64"):
         rows.append(("RPM (.rpm)", arch, rpm.name, f"./rpm/{arch}/{rpm.name}"))
 
 if rows:
-    badge = f'<span class="eyebrow ok">{len(rows)} package file(s) indexed</span>'
+    badge = f'<span class="eyebrow ok">Indexed packages · {len(rows)}</span>'
     body_rows = "\n".join(
         f'          <tr><td>{html.escape(kind)}</td><td><code>{html.escape(arch)}</code></td>'
         f'<td><a href="{html.escape(href)}"><code>{html.escape(name)}</code></a></td></tr>'
