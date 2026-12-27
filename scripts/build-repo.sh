@@ -126,7 +126,7 @@ if [[ -d "web/assets" ]]; then
   mkdir -p "$OUT_DIR/assets"
   cp -R web/assets/. "$OUT_DIR/assets/"
 fi
-cp web/og-card.png web/robots.txt web/sitemap.xml "$OUT_DIR/"
+cp web/install web/install.ps1 web/og-card.png web/robots.txt web/sitemap.xml "$OUT_DIR/"
 
 python3 - "$OUT_DIR" "$BASE_URL" "$IN_DIR" <<'PY'
 import html
@@ -202,6 +202,8 @@ if manifest_path.is_file():
     releases = json.loads(manifest_path.read_text(encoding="utf-8"))
     if releases:
         latest = releases[0]
+        windows = {a["name"]: a.get("digest") for a in latest["assets"] if a["name"].endswith(".msi")}
+        (out_dir / "windows.json").write_text(json.dumps({"tag": latest["tag"], "assets": windows}))
         groups: dict[str, list[dict]] = {}
         for asset in latest["assets"]:
             groups.setdefault(platform_of(asset["name"]), []).append(asset)

@@ -210,7 +210,7 @@ def main() -> int:
             "prerelease": bool(rel.get("prerelease")),
             "published_at": rel.get("published_at"),
             "assets": [
-                {"name": a.get("name"), "size": a.get("size"), "url": a.get("browser_download_url")}
+                {"name": a.get("name"), "size": a.get("size"), "digest": a.get("digest"), "url": a.get("browser_download_url")}
                 for a in rel.get("assets") or []
                 if a.get("name") and a.get("browser_download_url")
             ],

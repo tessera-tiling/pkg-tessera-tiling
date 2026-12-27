@@ -250,10 +250,10 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   <div class="os quick-install" id="os-universal" data-os="universal">
     <h3>Universal · Linux &amp; macOS</h3>
     <div class="code-wrap">
-      <pre><code>curl -fsSL https://tesseratiling.app/install | sh</code></pre>
+      <pre><code>curl -fsSL https://pkg.tesseratiling.app/install | sh</code></pre>
       <button type="button" class="copy-btn">Copy</button>
     </div>
-    <p>Review the detected packages before confirming. <a href="https://tesseratiling.app/install">Inspect the script</a></p>
+    <p>Review the detected packages before confirming. <a href="https://pkg.tesseratiling.app/install">Inspect the script</a></p>
   </div>
   <div class="os" id="os-linux" data-os="linux">
     <h3 class="os-title">Linux</h3>
@@ -375,6 +375,14 @@ makepkg -si</code></pre>
 
   <div class="os" id="os-windows" data-os="windows">
     <h3 class="os-title">Windows</h3>
+    <div class="quick-install">
+      <strong>Windows 11 · PowerShell</strong>
+      <div class="code-wrap">
+        <pre><code>irm https://pkg.tesseratiling.app/install.ps1 | iex</code></pre>
+        <button type="button" class="copy-btn">Copy</button>
+      </div>
+      <p>Detects x64 or ARM64 and checks the MSI before opening it. <a href="https://pkg.tesseratiling.app/install.ps1">Inspect the script</a></p>
+    </div>
     <article class="method">
       <div class="what">
         <h3>Windows 11 (.msi &amp; .zip / winget)</h3>
