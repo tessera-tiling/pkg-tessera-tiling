@@ -22,3 +22,9 @@ jobs:
 
       - name: Check build-repo.sh syntax
         run: bash -n scripts/build-repo.sh
+
+      - name: Test shell installer
+        run: sh scripts/test-install.sh
+
+      - name: Test Windows installer
+        run: pwsh -NoProfile -File scripts/test-install.ps1

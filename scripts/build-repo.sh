@@ -126,7 +126,7 @@ if [[ -d "web/assets" ]]; then
   mkdir -p "$OUT_DIR/assets"
   cp -R web/assets/. "$OUT_DIR/assets/"
 fi
-cp web/og-card.png web/robots.txt web/sitemap.xml "$OUT_DIR/"
+cp web/install web/install.ps1 web/og-card.png web/robots.txt web/sitemap.xml "$OUT_DIR/"
 
 python3 - "$OUT_DIR" "$BASE_URL" "$IN_DIR" <<'PY'
 import html
@@ -146,7 +146,7 @@ for arch in ("x86_64", "aarch64"):
         rows.append(("RPM (.rpm)", arch, rpm.name, f"./rpm/{arch}/{rpm.name}"))
 
 if rows:
-    badge = f'<span class="eyebrow ok">{len(rows)} package file(s) indexed</span>'
+    badge = f'<span class="eyebrow ok">Indexed packages · {len(rows)}</span>'
     body_rows = "\n".join(
         f'          <tr><td>{html.escape(kind)}</td><td><code>{html.escape(arch)}</code></td>'
         f'<td><a href="{html.escape(href)}"><code>{html.escape(name)}</code></a></td></tr>'
@@ -202,6 +202,8 @@ if manifest_path.is_file():
     releases = json.loads(manifest_path.read_text(encoding="utf-8"))
     if releases:
         latest = releases[0]
+        windows = {a["name"]: a.get("digest") for a in latest["assets"] if a["name"].endswith(".msi")}
+        (out_dir / "windows.json").write_text(json.dumps({"tag": latest["tag"], "assets": windows}))
         groups: dict[str, list[dict]] = {}
         for asset in latest["assets"]:
             groups.setdefault(platform_of(asset["name"]), []).append(asset)
@@ -226,10 +228,13 @@ if manifest_path.is_file():
                 f'<td>{html.escape(human_size(a.get("size")))}</td></tr>'
                 for a in items
             )
+            count = "1 file" if len(items) == 1 else f"{len(items)} files"
+            anchor = f' id="files-{group.lower()}"' if group in ("Windows", "macOS") else ""
             parts.append(
-                f'<h3>{html.escape(group)}</h3><div class="table-wrap"><table>'
+                f'<details class="file-group"{anchor}><summary><h3>{html.escape(group)}</h3>'
+                f'<span class="badge">{count}</span></summary><div class="table-wrap"><table>'
                 '<thead><tr><th>File</th><th>Size</th></tr></thead>'
-                f'<tbody>\n{body}\n        </tbody></table></div>'
+                f'<tbody>\n{body}\n        </tbody></table></div></details>'
             )
         release_files_html = "\n".join(parts)
 
